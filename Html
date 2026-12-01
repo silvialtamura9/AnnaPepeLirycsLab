@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Racing+Sans+One&family=Varela+Round&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<title>ANNA PEPE / Lyrics Lab</title>
+<style>
+:root{
+  --ink: #171717;
+  --muted: #FFFFFA;
+  --paper: #db1582;
+  --white: #fff;
+  --line: #ffffff;
+  --accent: #d9ff63;
+  --radius:18px
+  }
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:url("https://i.pinimg.com/736x/8a/86/c3/8a86c3e4ce11f9a2fa49d7541d257678.jpg");
+  background-repeat:repeat;
+  background-size:150px auto;
+  background-position:top left;
+  color:var(--ink);
+  font-family:Inter,Arial,sans-serif;
+  text-align: center;
+
+  background-color: #db1582;
+opacity: 1;
+background-image:  radial-gradient(25% 50%, #C20114 98%, transparent), radial-gradient(25% 50%, #db1582 98%, transparent), repeating-conic-gradient(#C20114 0 25%, #db1582 0 50%);
+background-position: 33px 0, 0 0, 0 0;
+background-size: 66px 33px, 66px 33px, 66px 66px;
+}
+header {
+  padding: 24px clamp(18px,5vw,64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  color: #FFFFFA;
+}
+.logo{
+font-size:14px;font-weight:900;letter-spacing:.12em}
+main{max-width:1180px;margin:auto;padding:36px clamp(18px,5vw,64px) 80px
+}
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+h1{
+font-family:'Racing Sans One', sans-serif;
+font-size:clamp(80px,6vw,64px);
+margin:8px 0 12px;
+line-height:0.7;
+}
+.kicker{
+font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:800
+}
+.hero p{
+max-width:550px;color:var(--muted);line-height:1.55;margin:0
+}
+.panel{
+background:white;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,4vw,36px)
+}
+.panel h2{
+margin-top:0
+}
+.quiz-controls{
+display:flex;flex-wrap:wrap;gap:12px;margin:18px 0
+}
+button,select{
+font:inherit
+}
+button{
+  border:0;
+  border-radius:50px;
+  padding:14px 22px;
+  font-weight:800;
+  cursor:pointer;
+  background:#db1582;
+  color:#FFFFFA;
+  box-shadow:0 5px 10px #00000060;
+  transition:transform .1s, box-shadow .1s
+}
+
+button:hover{
+  transform:translateY(-1px);
+  box-shadow:0 5px 10px rgba(56,17,47,.15)
+}
+button.secondary{
+background:transparent;color:var(--ink);border:1px solid var(--line)
+}
+select{
+border:1px solid var(--line);border-radius:12px;padding:12px;background:white;color:var(--ink);min-width:220px
+}
+.lyrics{
+white-space:pre-wrap;line-height:2;font-size:18px;max-width:780px;margin:28px 0
+}
+.blank{
+background:var(--ink);color:white;border-radius:5px;padding:2px 6px;cursor:pointer;user-select:none
+}
+.blank.revealed{
+background:var(--accent);color:var(--ink)
+}
+.status{
+color:var(--muted);font-size:14px
+}
+.vera-baddie{
+  color:#FF1493;
+  -webkit-text-stroke:2px #000000;
+  paint-order:stroke fill;
+  text-shadow:0 0 12px #FFFFFF;
+  text-align: center;
+  width: 100%;
+}
+.highlight{
+  background: #FFFFFA;
+  color: #38112F;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+@media(max-width:600px){
+ header{align-items:flex-start;flex-direction:column}
+ .hero{align-items:flex-start;flex-direction:column}
+ .quiz-controls{align-items:stretch}
+ .quiz-controls select,.quiz-controls button{width:100%}
+}
+.hero,
+.panel,
+.quiz-controls,
+.lyrics,
+.status {
+  text-align: center;
+}
+
+.quiz-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lyrics {
+  margin-left: auto;
+  margin-right: auto;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ANNA PEPE LYRICS LAB</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1 class="vera-baddie">Vera Baddie<br>sul Mic</h1>
+      <p><span class="highlight">Una baddie non improvvisa mai, è sempre pronta.</span></p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Conosci tutti i testi di Anna?</h2>
+    <p>Seleziona un brano o lascia che il quiz peschi casualmente tra quelli inseriti nel codice. Indovina le parole mancanti e scopri se sono corrette cliccandoci sopra.</p>
+
+    <div class="quiz-controls">
+      <select id="quizSong">
+        <option value="">Random</option>
+      </select>
+      <select id="difficulty">
+        <option value="1">Facile, nascondi poche parole</option>
+        <option value="2" selected>Difficile, nascondi alcune parole</option>
+        <option value="3">Diabolico, nascondi tante parole</option>
+      </select>
+      <button onclick="startQuiz()">LET'S GO</button>
+    </div>
+    <div id="quizOutput"></div>
+  </section>
+</main>
+
+<script>
+
+/*
+==========================================================
+AGGIUNGI QUI LE CANZONI
+==========================================================
+
+Per ogni canzone inserisci:
+
+{
+  album: "Nome album",
+  title: "Titolo canzone",
+  lyrics: `Testo completo della canzone`
+},
+
+Puoi inserire tutti i brani che vuoi.
+Ricordati la virgola tra una canzone e la successiva.
+
+*/
+
+const songs = [
+
+  // ESEMPIO DI CANZONE:
+  {
+    album: "Million Dollar Babe",
+    title: "Veleno",
+    lyrics: `Sì, lo so che sembro sweet (I know)
+Sono una candy nella carta (yeah)
+La vuole strappare e poi tenere nella tasca (mhm, mhm, mhm)
+Sì (sì), guarda come cambia faccia (ah)
+Felice come un bambino se è tra le mie braccia (oh baby)
+No, non sottovalutare il lato negativo (no)
+Se non ci sono, tu non sai stare tranquilo (nah, nah)
+Se siamo stati insieme, era solo una demo (yeah, yeah)
+Due maleducati, neanche "grazie", "prego" (let's go)
+Come veleno
+Goccia dopo goccia ti ammalo
+Goccia dopo goccia ti uccido
+Come veleno
+Bacio dopo bacio è più amaro
+Mi abbandono a questo destino
+Se vuoi un'altra dose di love
+Baby, let me know (let me know, let me know)
+Tanto lo so che, se si tratta di me
+Non sai dire "no" (non sai dire "no")
+Posso tirarti su, posso buttarti giù quando esageri
+Spogliami te e facciam litigare i nostri diavoli
+Il veleno che entra nel tuo corpo se ti bacio
+Ora vuoi il mio nome sul braccio
+Perché da quel giorno che hai provato ti sei molto ossessionato
+Goddamn, you can leave me alone
+Odio quando sei avvelenato e mi rovini tutto quanto
+Te lo giuro, sei un maldito cabrón
+Cosa han detto di me? Cosa han detto di noi?
+Io sono il tuo debole, non fare il playboy
+So che vuoi giocare, quindi metti il coin
+Ovvio che voglio giocare con un pretty boy (nah, nah, yeah)
+Siamo chiusi nella stanza che gira come a Gardaland
+Domani daremo la colpa al veleno
+Non sei più qui, ma ho ancora in bocca l'amaro
+Spero che rimanga quando sarai lontano, ogni bacio è
+Come veleno
+Goccia dopo goccia ti ammalo (yeah, yeah)
+Goccia dopo goccia ti uccido
+Come veleno
+Bacio dopo bacio è più amaro (yeah, yeah)
+Mi abbandono a questo destino
+Se vuoi un'altra dose di love, baby, let me know (let me know)
+Tanto lo so che, se si tratta di me, non sai dire "no" (no)
+È la baddie con MILES`
+  },
+
+  // AGGIUNGI ALTRE CANZONI QUI SOTTO
+
+  {
+  album: "Vera Baddie",
+  title: "TT LE GIRLZ",
+  lyrics: `G-G-Girl, puoi dirmi che cosa guardi?
+E non capisco se mi odi oppure vuoi baciarmi (muah)
+Sei l'unica dentro il party
+Che mi sta guardando come mi guardano i maschi
+Addosso ho la tutina tutta glitterata
+Viene alla serata solamente per me
+La più figa, quella che prima era una sfigata
+Adesso fa sfilata, adesso è una vera bad
+Tutte le girls mi amano (muah)
+Tutte le girls mi chiamano (drin)
+Ho provato a avere amiche, ma (what?)
+Tutte le girls infamano (ah-ah)
+Io ne so davvero una più del diavolo
+E se parlo, faccio cadere il domino
+Grido, "Vámonos" (let's go)
+Bevo il solito (let's go)
+Faccio il panico (let's go)
+Porto pure
+Tutte le girls (ah-ah)
+Voglion stare con me (mhm-mhm)
+Come se fossi un boy (ah-ah)
+Però sono una bad (mhm-mhm)
+Sarà il sex appeal (ah-ah)
+Che le fa andare mad (mhm-mhm)
+Oppure una fake bitch (ah-ah)
+Che ha bisogno di cash (mhm-mhm)
+(Uah, uah, uaoh, uah)
+Tiki-taka, Beşiktaş
+Tic-tac, corro, metto il NOS
+Zig-zag, alzo motocross, si girano tutte le girls
+Giudicami come ti pare e piace
+Troppe bitch, manco piscio in pace
+Mollami che non sei mia madre
+Crocifisso matchato alle mutande (Savage)
+Tu lo sai come sono, mille tipe nei DM
+Sono troppo bono, cosa ti devo dire?
+Mia madre mi ha fatto playboy, playboy
+Vieni che non ti annoi, mi serve solo l'okay
+Poi, se mi dici che vuoi, ti cavalco cow-boy, boy
+La tua amica dice che non puoi, ma è gelosa, lo sai
+Vorrebbe fare 'ste cose, ma non le farà mai
+Tutte le girls (ah-ah)
+Voglion stare con me (mhm-mhm)
+Come se fossi un boy (ah-ah)
+Però sono una bad (mhm-mhm)
+Sarà il sex appeal (ah-ah)
+Che le fa andare mad (mhm-mhm)
+Oppure una fake bitch (ah-ah)
+Che ha bisogno di cash (Mhm-mhm)
+Ai lobi giga perle per te così finiamo sotto le coperte
+La mia baddie mi passa a prendere, non ho ancora fatto la patente
+Non tocco-co più la coco
+Cambio la face, emoticon
+Sono iconico, fanno i cori mo
+Ed è logico che mi voglion
+Tutte le girls (ah-ah)
+Voglion stare con me (mhm-mhm)
+Come se fossi un boy (ah-ah)
+Però sono una bad (mhm-mhm)
+Sarà il sex appeal (ah-ah)
+Che le fa andare mad (mhm-mhm)
+Oppure una fake bitch (ah-ah)
+Che ha bisogno di cash (mhm-mhm)
+Muah`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Bikini",
+  lyrics: `MILES
+Vera baddie sul mic, yeah
+Lui fa il gangsta sopra i social, ma dal vivo è un uomo debole
+Si beccherà una denuncia per pubblicità ingannevole
+Bevo vodka dalla boccia perché faccio io le regole
+Mastico, la bocca aperta come le tipe pettegole
+Passami la bottle, sai che sono bella come una model
+Anche quando sbaglio, non imparo
+O lo accetti oppure me ne vado (non litighiamo)
+Non me ne frega nulla di fare il grano
+Perché, se non sono felice, poi mi sparo
+Baddies vengono a cantare allo stadio (yeah)
+O porto le cavalle come Megan Thee Stallion
+Yeah, sono sexy senza bikini
+Tutti i ragazzi voglion darmi bacini
+Quando mi vedono passare per strada
+Gridano come se vedessero Riri
+Non ho tempo per i gossip
+Voglio fare big money
+Prendo casa a Miami
+Baby, please, stop calling me
+Non ho tempo per i gossip
+Voglio fare big money
+Prendo casa a Miami
+Baby, please, stop calling me (G-U-È)
+Stop (stop), slow down, baby
+Per come ti muovi sai che io divento crazy (crazy)
+Questa tipa vorrebbe un big daddy
+Perché il suo tipo di grosso c'ha solo il debit
+Vesto drippato come un nigiri
+Nel flow sono magico come Houdini
+Se faccio sparire questi bikini
+Tremano i booty come budini
+Sento parlare il tuo fidanzato, uff
+Come un ferro l'ho silenziato, uff
+Sono un perro selezionato, uff
+Un altro rapper che ho licenziato
+Una tipa lituana, un'altra da Tijuana
+Ti prenderanno a schiaffi se non rispetti ANNA (yeah)
+Una black come Obama, una white come Dana
+Lei vola alle Bahamas mentre voi fate, "Bla, bla"
+Non ho tempo per i gossip
+Voglio fare big money
+Prendo casa a Miami
+Baby, please, stop calling me
+Non ho tempo per i gossip
+Voglio fare big money
+Prendo casa a Miami
+Baby, please, stop calling me`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Abc",
+  lyrics: `MILES, SadTurs
+KIID, you ready?
+A, B, C, D
+Come on, come on babe, babe
+One, two, three, four
+Yeah, yeah
+Yeah
+One, two, three, four
+Bitches bussano alla porta, yeah
+Five, six, seven, eight
+Entrano uno alla volta, yeah
+A, B, C, faccio l'appello come a scuola, yeah
+Basic bitch, copia lo slang e prende nota, yeah
+Fa troppo caldo oppure sono io (what's up?)
+Mio Dio (what's up?), so high
+Chili di Sephora dentro la Clio
+Non sono Clio Make up
+Telenovela alla Paso Adelante
+No stuntman, realtà
+Faccio apparire quel soldo contante
+In un istante, clip-clap
+Mi chiedono foto in Chinatown
+Fanno l'inchino per ringraziarmi (oh, wow)
+Lui fa tutto il giro della town
+Perché non riesce a rimpiazzarmi, mhm
+Tu sei una bitch, no Barbie
+Che passa la vita ad osservarmi, mhm
+Stasera hitto il party
+Apri quella bocca se vuoi più Bacardi, mhm
+One, two, three, four
+Bitches bussano alla porta, yeah
+Five, six, seven, eight
+Entrano uno alla volta, yeah
+A, B, C, faccio l'appello come a scuola, yeah
+Basic bitch, copia lo slang e prende nota, yeah
+One, two, three, four
+Per questo stile prendi nota, ah
+Primo, secondo, terzo, quarto
+Baby, mi vuole dai tempi di scuola, ah
+Ottimo, distinto, insufficiente, perché ne vuole ancora, ancora, ancora
+Vogliono tutti quegli ingredienti
+Li guardiamo entrare uno alla volta
+Trap con la vera trap, qui andiamo a lezione
+Vorrebbero questo stile, ma possono fare i cloni
+Sono tutti quanti Anna, sono tutti quanti Tony
+Stiamo pensando ad alzarli finché non c'ho la scoliosi
+Nella stanza fa caldo perché siamo i più hot
+In cucina pozioni, sembro un cazzo di-
+A, B, C oppure alfabeto morse
+One, two, three laureato in str-
+One, two, three, four
+Bitches bussano alla porta, yeah
+Five, six, seven, eight
+Entrano uno alla volta, yeah
+A, B, C, faccio l'appello come a scuola, yeah
+Basic bitch, copia lo slang e prende nota, yeah
+Un, due, tre, quattro, cinque, sei
+Sì, li sto contando tengo sempre in una borsa il cash
+Mentre li rifaccio
+Fumo mentre guardo il trash, mi sto rilassando
+Per tutte le notti che ho passato da solo pensando
+Odio tutti i sommelier, mamma, che imbarazzo
+Poppo cinque, sei, sette Perc, così non vi sento
+Come state bella, wesh, son sempre lo stesso
+Non sto a fare mica qualche flex, per tutto il successo
+One, two, three, four, bye
+Sognati la fama e l'hype
+Io rimango spesso offline
+Tutto fatto poi vedo in fish-eye
+Questa tipa mi ha lasciato in testa tutte le sue pare
+Non so come mandarla a fanculo forever
+Ormai penso che si sia capito che ce l'ho di brutto
+Con tutte quelle fallite delle mie ex
+Non me ne fotte un cazzo dei tuoi homie
+Faccio la differenza in campo, Kobe
+Sono sopravvissuto in jungle, Mowgli
+Come fate ad essere tanto vuoti?
+One, two, three, four
+Bitches bussano alla porta, yeah
+Five, six, seven, eight
+Entrano dalla porta, yeah
+A, B, C, faccio l'appello come a scuola, yeah
+Basic bitch copia lo slang e prende nota`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Tonight",
+  lyrics: `So cosa vuoi fare tonight, tonight (tonight)
+Non rispondo, sono too high, too high tonight
+Ho sentito che con lei non va, ah
+Posso dire che me l'aspettavo
+Quando ti vediamo dentro al club, ah
+Io e le mie ragazze brindiamo (cin-cin, cin)
+Perché io senza di te mi sento libera
+Chiedono: "Are you free?" (Free)
+Tipo americano, mi sembra uscito da un film (da un film)
+Pronto, baby, dimmi, sto impegnata, sono busy
+Chiede: "Do you love me?" (Love me), ma non sono Kiki (yeah)
+Non mi serve che chiami, le chiavi ce l'hai
+So che siamo tutti e due allo stesso party
+Don't call me tonight
+So cosa vuoi fare tonight, tonight, tonight
+Non rispondo, sono too high, too high tonight
+Mentre chiami bevo un altro drink, drink, drink
+Tipo one, two, three, three
+Quindi lascia stare tonight, tonight, tonight
+Yeah, yeah, yeah
+Era come un sogno all'inizio
+Però dopo è caduto come da un precipizio
+L'unico che mi aiuta per adesso è l'assenzio
+Mi sono trattenuta le lacrime in silenzio
+Sto facendo tutto pur di non pensare a te
+Ma ho perso punti e forse vinci te
+Ma non mi importa più di stare bene, si vede
+Affondo il mio dolore nel bicchiere
+Mentre lui ti chiama: "Babe", un babe intanto mi pensa
+Quello che mi chiede perché non sa stare senza
+Passo certe sere a sedere nella mia stanza
+Non hai fatto abbastanza per noi
+Non mi serve che chiami, le chiavi ce l'hai
+So che siamo tutti e due allo stesso party
+Don't call me tonight
+So cosa vuoi fare tonight, tonight, tonight
+Non rispondo, sono too high, too high tonight
+Mentre chiami bevo un altro drink, drink, drink
+Tipo one, two, three, three
+Quindi lascia stare tonight, tonight, tonight`
+},
+
+{
+  album: "Vera Baddie",
+  title: "I love it",
+  lyrics: `SadTurs, ahahah
+KIID, you ready?
+(I love it)
+Young MILES
+Yeah
+Vera baddie sul mic, give a fuck you don't like me (nah)
+Sono troppo bella, baby, non faccio fightin' (pow)
+Sono troppo bella, baby, niente stage divin' (nah-nah)
+Io e la mia gemella, baby, quelle di Shining (drin)
+Completino sexy, faccina da nasty (bling)
+Quella parla male, dal vivo poi fa la bestie (wow)
+Boom, boom, boom, stasera diventa wrestling (pow)
+Zoom, zoom, zoom, da vicino non sei baddie (ah)
+Baddie flow, sono in God mode, tutti su le corna
+Lei è così figa, sembra vedi la Madonna, ah (ah)
+Casa mia è piena di sneakers, piena di droga
+Cambio borsa perché non ci sta dеntro la pisto– (ah)
+Sì, adesso ho la Vuitton, cosе in pelle di python
+Non mangio più i Saikebon, meno gente sull'iPhone
+Il tuo tipo è for the streets, credo si chiami Michael
+Lo rimando alla sua bitch prima che fa la psycho, yeah
+Chanel on my body, torna perché ho fatto i money, money
+Yeah, facciamo tag team con il mio twin, Zack e Cody (Cody)
+Mette tutto dentro la Celine, se ci sono i cani
+E quando sta con me non le servono dei buttafuori
+Guardami mentre ti muovi
+Baby, sai che, quando fai così, I love it
+Sono in fissa coi tuoi modi
+Baby, sai che, quando fai così, I love it
+A te piacciono i playboy
+Baby, sai che, quando fai così, I love it
+Vieni qui e giochiamo un po'
+Baby, sai che, quando fai così, I love it
+Ah, million dollar baby, vuole un rich baby daddy
+Che la vizia tutti i giorni, che la riempie di gioielli
+Vieni a farti un giro, baby, mica andiamo in giro a piedi (ah)
+Ne droppo duecento tutti sopra i suoi capelli
+Ho una nuova casa in centro, mi ambiento fumando dentro
+Alle tre "What you do?" appare scritto sul telefono
+"I miss you, baby", vieni a farmi stare meglio
+"Wanna fuck you, baby", l'Hennessy fa stare sveglio
+La stan guardando tutti male mentre siamo nel locale (ah)
+I love quando fa il geloso, non posso negare
+I love you (muah), quindi quel tipo lo tratto da cane (ah)
+Tengo novio, mi chiama, diventa un vero animale (ah-ah-ah)
+Lancio i soldi nella suite, nah, non sono una stripper (bling, bling, bling)
+Mi tiene il cachet dentro il pupazzo di Hello Kitty (wow)
+Real cute couple, pieni d'oro come i sinti (muah, muah)
+Make it clap quando parte questa shit, bitch
+Chanel on my body, torna perché ho fatto i money, money
+Yeah, facciamo tag team con il mio twin, Zack e Cody (Cody)
+Mette tutto dentro la Celine, se ci sono i cani
+E quando sta con me non le servono dei buttafuori
+Guardami mentre ti muovi
+Baby, sai che, quando fai così, I love it
+Sono in fissa coi tuoi modi
+Baby, sai che, quando fai così, I love it
+A te piacciono i playboy
+Baby, sai che, quando fai così, I love it
+Vieni qui e giochiamo un po'
+Baby, sai che, quando fai così, I love it
+I love it
+I love it
+I love it
+I love it
+I love it`
+},
+
+{
+  album: "Vera Baddie",
+  title: "BBE",
+  lyrics: `MILES
+SadTurs, ahahah
+KIID, you ready?
+Yeah
+Lui si fa una chain con il mio name, sono la best bitch ever (yeah)
+Abbina Plein e Balmain, tutto vera leather (yeah)
+Qualunque cosa lui mi dice: "Sì, sì, sì, sì"
+Se chiedo qualcosa, lui mi dice: "Sì, sì, sì"
+Lui si fa una chain con il mio name, sono la best bitch ever
+Abbina Plein e Balmain, tutto vera leather
+Qualunque cosa lui mi dice: "Sì, sì, sì, sì"
+Se chiedo qualcosa, lui mi dice: "Sì, sì, sì, sì"
+Yeah, lui dice sempre di sì (yes)
+Ma solo a me, non è uno yes man (nah, nah)
+Abbiamo firmato nuovi deals
+Contiamo cash, facciamo investments
+Non rispondе a tutte quelle hoеs (nah)
+Da quando sa che lo so fare better (yeah)
+Mi porta a comprare nuove shoes
+Vorrei pagare (ah), ma non lo permette (ah)
+S-s-su di noi puoi fare all in, butta tutto il cachet, baby (oh, nah, nah, nah)
+O-o-occhiali Celine e non sanno che siamo io e te, baby (e non hanno idea)
+Quanto mi mandi fuori con i tuoi toni, perché nessuno è come te
+Ho cercato là fuori, però nobody sembra quello giusto per me
+Baby, andiamo sopra un island come Riri con Rocky
+A-a-amo quando ti confidi e ti fidi di pochi
+E non tradirebbe la sua queen per una bih che non vale una lira
+Lei continua a chiamare il suo cellphone
+Mi viene da dire: "Poverina", a lei le mentiva
+A me fa una chain con il mio name, sono la best bitch ever (yeah)
+Abbina Plein e Balmain, tutto vera leather (yeah)
+Qualunque cosa lui mi dice: "Sì, sì, sì, sì"
+Se chiedo qualcosa, lui mi dice: "Sì, sì, sì" (lui si –)
+Lui si fa una chain con il mio name, sono la best bitch ever (yeah)
+Abbina Plein e Balmain, tutto vera leather (yeah)
+Qualunque cosa lui mi dice: "Sì, sì, sì, sì"
+Se chiedo qualcosa, lui mi dice: "Sì, sì, sì, sì"
+Sono una star come Cobain o come Floyd Mayweather
+So che sei fan, so che vuoi lei perché è la best bitch ever
+Passa al The Club e pure al Play e dopo va all'11
+Chiusi nel van così ne ho sei, giuro che sembro il premier
+Mi chiedo se sono vere le cose che scrivi nei testi, bro
+A me i gioielli sembravano fake e la macchina in prestito
+Se voglio un paio di case, mi bastano un paio di questi show
+Sono io la situazione nel posto, anche se ero nel Jersey Shore
+E sono nel game, sto con i same, solite facce da dealer
+Gri-gri-grido: "Mayday" se cade il plane, è una caduta di stile (yeah, yeah, yeah)
+Non sei The Game, neanche Lil Wayne, riduci le aspettative
+Fatti una chain con il mio name, tanto sai come si scrive (yeah, yeah, yeah)
+Lui si fa una chain con il mio name, sono la best bitch ever (yeah)
+Abbina Plein e Balmain, tutto vera leather (yeah)
+Qualunque cosa lui mi dice: "Sì, sì, sì, sì"
+Se chiedo qualcosa, lui mi dice: "Sì, sì, sì" (lui si fa –)
+Lui si fa una chain con il mio name, sono la best bitch ever (yeah)
+Abbina Plein e Balmain, tutto vera leather (yeah)
+Qualunque cosa lui mi dice: "Sì, sì, sì, sì"
+Se chiedo qualcosa, lui mi dice: "Sì, sì, sì, sì"`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Chica italiana",
+  lyrics: `Lei vede tutto doppio quando torna a casa la sera (oh no, no, no)
+Se ti fai un malocchio, dopo di sicuro s'avvera (ah, ah, ah)
+Quella amica va veloce come fosse un Panamera (no, no)
+Sta girando una cartina grossa come la cartina dell'America, vuole l'America
+Sogna l'America, però è una chica italiana
+Vuole andare via da qui-i-i
+Sogna l'America, però il dinero mancava
+Nelle tasche dei suoi je-e-eans
+Vuole l'America, così nessuno la chiama
+Cellulare fa "drin, drin, drin"
+Sono in America con una chica italiana
+Penso finally-y-y
+Lei viene dai palazzi, no white palace (no, no)
+Sognava di tuffarsi alle Bahamas (ah, ah)
+E diceva che un giorno avrebbe avuto il mondo
+E qualcuno là fuori che l'aspettava (ah, ah)
+Brutta realtà quella in cui vive (you know?)
+Brutta realtà per poi riuscire (ah-ah)
+A lasciare indietro le palazzine
+Non abbandonare mai chi ci vive (no, no, no)
+Sai che ho scommesso assai
+E che ti prometto quello che vuoi
+Sembra tutto finto come a Dubai
+Qui l'America, tu vuoi l'America (let's go)
+Sogna l'America, però è una chica italiana
+Vuole andare via da qui-i-i
+Sogna l'America, però il dinero mancava
+Nelle tasche dei suoi je-e-eans
+Vuole l'America, così nessuno la chiama
+Cellulare fa "drin, drin, drin"
+Sono in America con una chica italiana (Money Gang)
+Penso finally-y-y
+Sei una chica italiana (no, no)
+Sei cresciuta insieme ai maschi per strada (bu, bu)
+A undici anni con la siga in bocca
+A dodici era già diventata una canna
+Canti Gigi D'Alessio, passi la piastra (ah)
+So che odi tuo papà (no, no)
+Da quel giorno in cui ti ha abbandonata
+Sola con tua mamma ed è andato di casa (skrrt, skrrt, skrrt, skrrt, skrrt, skrrt)
+Dici che è okay, ma so che non lo è (bu)
+Non riescono a mentire i tuoi occhi
+Non serve coprirli con lenti Cartier (brr-pah)
+Ti senti sola tutte le notti
+Sembra che a nessuno gli importi di te (no, no, no)
+Mentre fuori nevica ti concedi a chi non ti merita (brr)
+Piangi e sogni l'America, sogni l'America
+Sogna l'America, però è una chica italiana
+Vuole andare via da qui-i-i
+Sogna l'America, però il dinero mancava
+Nelle tasche dei suoi je-e-eans
+Vuole l'America, così nessuno la chiama
+Cellulare fa "drin, drin, drin"
+Sono in America con una chica italiana
+Penso finally-y-y`
+},
+
+{
+  album: "Vera Baddie",
+  title: "30°",
+  lyrics: `Non so mai decidere che cosa sia meglio (no, baby)
+Però mi dispiace, in ogni caso I don't need you
+Quando mando questa, balla tutta la label
+Summer season, prendo il sole a Naples (yeah)
+
+Tu non devi mai paragonarmi a queste bitch
+Lo sai che non siamo uguali
+Puta madre, sono chiusa a fare questa hit
+Fuori fanno 30 gradi
+
+A-abbronzatissima e bellissima
+Ha-a gli occhi come il mare, corpo che ti fa fare
+Abbronzatissima, simpaticissima
+Ha-a in mano un Margarita e si gode la vita (ah-ah)
+
+Sabbia sopra la pelle
+Paparazzata, sembro Kylie Jenner (ah-ah)
+Ho preso sole tutto il giorno
+Ho la faccia rossa, sembro un beauty blendеr (ah-ah)
+Da dove vengo sembran lе Maldive (ah-ah)
+Ce la fai solo se sei una believer (ah-ah)
+Self made bitch, no leader (ah-ah)
+Rockstar bitch, like Bieber
+
+Con il sale nei capelli
+Sì, d'estate siamo tutti più belli (oh, oh)
+Sì, d'estate sono molto più baddie
+Pure lui non sembra avere difetti (no, no)
+E per me va loco, come per la coco
+Mi stressa troppo, baby, non fare foto (oh my God)
+
+Tu non devi mai paragonarmi a queste bitch
+Lo sai che non siamo uguali
+Puta madre, sono chiusa a fare questa hit
+Fuori fanno 30 gradi
+
+A-abbronzatissima e bellissima
+Ha-a gli occhi come il mare, corpo che ti fa fare
+Abbronzatissima, simpaticissima
+Ha-a in mano un Margarita e si gode la vita
+
+Rollie rosa matcha lo champagne (bling)
+Le mie baddies dicono: Chapeau (sì)
+Quest'estate sono in tutti i bar (bling)
+Ogni sera vedo un nuovo club (ah)
+Fino a che non viene la police
+Ci porta via di qua (no-ni-no, ni-no)
+Non dicono mai niente alla miss
+Perché son bellissima (let's go)
+
+A-abbronzatissima e bellissima
+Ha-a gli occhi come il mare, corpo che ti fa fare
+Abbronzatissima, simpaticissima
+Ha-a in mano un Margarita e si gode la vita
+
+A-abbronzatissima e bellissima
+Ha-a gli occhi come il mare, corpo che ti fa fare
+Abbronzatissima, simpaticissima
+Ha-a in mano un Margarita e si gode la vita (ah-ah)`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Vieni dalla Baddie",
+  lyrics: `Yeah
+Sono sempre protetta come la regina Elisabetta
+Scendo da un mezzo gangsta, troppa vodka, mi gira la testa
+Gli ho fatto una promessa, quando scendo, lo porto in hotel (com eon)
+Quanto cazzo mi stressa, lo sa bene che son la più bad, ah-ah, huh
+Mhm-mhm, mhm-mhm-mhm-mhm-mhm-mhm
+Vieni dalla baddie, baddie
+Mhm-mhm, mhm-mhm-mhm-mhm-mhm-mhm
+Facciamo un rally, rally
+Mhm-mhm, mhm-mhm-mhm-mhm-mhm-mhm
+Click, click, clap, clap, whip it, whip it
+Gli faccio vedere nel back, mhm
+Se mette Dior Sauvage, meglio che sto lontana (te lo giuro)
+Mentre mi fa le avances chiama un'altra puttana (sicuro)
+Non gli darò una chance, pure se mi tentava (e poi?)
+Scemo, non stiamo insieme, non dire, "Fai la brava"
+E se lui parla sempre dell'ex (what?)
+Mi dispiace, devi fare pass (ah-ah)
+Non controllare manco i suoi mex (nah-nah)
+Di sicuro c'è quella bitch ass (sicuro)
+Io voglio solamente relax (no stress)
+Quindi, baby, non portare stress (no stress)
+Piuttosto vieni con il tuo best (ah-ah)
+Viene dalle baddie, scemo, fast (come on)
+Mhm-mhm, mhm-mhm-mhm-mhm-mhm-mhm
+Vieni dalla baddie, baddie
+Mhm-mhm, mhm-mhm-mhm-mhm-mhm-mhm
+Facciamo un rally, rally
+Mhm-mhm, mhm-mhm-mhm-mhm-mhm-mhm
+Click, click, clap, clap, whip it, whip it
+Gli faccio vedere nel back, let's go
+Mhm-mhm, mhm-mhm-mhm-mhm-mhm-mhm
+Vieni dalla baddie, baddie
+Mhm-mhm, mhm-mhm-mhm-mhm-mhm-mhm
+Facciamo un rally, rally
+Mhm-mhm, mhm-mhm-mhm-mhm-mhm-mhm
+Click, click, clap, clap, whip it, whip it
+Gli faccio vedere nel back, ah`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Miss Impossible",
+  lyrics: `No, no, no, babe
+Oh, oh
+Oh-oh, oh-oh, oh-oh
+Nah, nah
+Ho fatto di tutto per te, ma lui ti voleva tutta per sé
+Ti ha portata lontana dicendo che ti amava
+Io non riesco a pensare, vabbè, ma non voglio più stare like that
+Chiuderò la persiana se l'amore è nell'aria
+Perché una baddie non vuole un amore tossico
+Vorrei salvarti, però è una mission impossible
+Ce ne son tanti, però tu non vedi un prossimo
+Non pensare che voglia il tuo male, non volevo mai vederti cambiare, ah, ah
+Quando parli di lui gli occhi lucidi, ma non sono di felicità
+Dici che sono discorsi stupidi, non vedi mai la criticità
+E se faccio dei pensieri brutti è come se la mente li anticipa
+Vorrei solo vederti felice, ma con un amore che ti fortifica
+È da quando ero niña che vedo litigare in famiglia
+Non voglio lo stesso per mia figlia, non voglio lo stesso per te
+Apri gli occhi, baby, prima che sia late e
+Non voglio perdere ancora, mi lasci inerme da sola
+Perché ti voleva tutta per sé
+Ti ha portata lontana, dicendo che ti amava
+Io non riesco a pensare, vabbè, ma non voglio più stare like that
+Chiuderò la persiana se c'è amore è nell'aria
+Perché una baddie non vuole un amore tossico
+Vorrei salvarti, però è una mission impossible
+Ce ne son tanti, però tu non vedi un prossimo
+Non pensare che voglia il tuo male, non volevo mai vederti cambiare, ah, ah
+Io non mi faccio più colpe, non vorrei tagliare un altro ponte
+Ma tu mi hai messo alle strette, del tipo che sto cominciando a pensare, "Forse"
+Una baddie non perde le forze neanche quando il dolore è più forte, più forte
+Son le quattro di notte, penso a quando vi date le botte
+Io ho fatto di tutto per te, se ti serve un aiuto, chiedi subito, di tutto per te
+Quando l'hai conosciuto hai perso tutto, di sicuro non me
+Sarò sempre all'angolo a aspettare, you know
+Non ti rassegnare, my love, ti posso insegnare
+Perché una baddie non vuole un amore tossico
+Vorrei salvarti, però è una mission impossible
+Ce ne son tanti, però tu non vedi un prossimo
+Non pensare che voglia il tuo male, non volevo mai vederti cambiare, ah, ah
+Baby, tu non cambiare più
+(Oh, oh)
+È come un brutto déjà-vu
+(Oh na-na-na, ah, oh na-na-na)
+(Ah-ah, ah-ah, ah)`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Una tipa come me",
+  lyrics: `Yeah
+Quando sono come il mare mosso
+Non mi stare addosso, non provare a calmarmi
+Voglio solo che non molli l'osso
+E pure ad ogni costo tu continui ad amarmi
+Baby, è come una tempesta a cielo blu
+Mi rovino il mood solo per dei piccoli sbagli
+Ma tu, tease and love me, ah, tu, I'm so lonely
+Il mio umore va su, poi giù, poi, poi su, poi giù, giù
+Una tipa come me
+Va su, poi giù, poi, poi su, poi giù, giù, giù
+Che non sa come uscirne
+Resta qua pure quando il mio umore va down, down, down
+Faccio su, poi giù, poi la mia testa è in burnout
+So-Solo mamma mi capisce
+Questo uomo ci prova, ma non resiste (nah, nah)
+E io mi odio sempre per come lo tratto
+Ho lo sguardo assente, rispondo di scatto
+Ma lui non ci può fare nulla
+C'è una vera giungla dentro la testa mia (la testa mia)
+Mi chiede cosa mi turba
+Partono le urla ed è tutta colpa mia (tutta colpa mia)
+Il dolore mio lo canto, lo sto sfogando
+Le vere bad bitches piangono
+Sta-sta-sta-stavo sola in un angolo
+Mo-mo mi stanno cercando
+Ma non mi troveranno mai (yeah)
+Io non sarò mai una sconosciuta di cui tu non ti ricorderai
+Lascio un segno dentro la tua life
+Il mio umore va su, poi giù, poi, poi su, poi giù, giù
+Una tipa come me
+Va su, poi giù, poi, poi su, poi giù, giù, giù
+E non sa come uscirne
+Resta qua pure quando il mio umore va down, down, down
+Faccio su, poi giù, poi la mia testa è in burnout
+Io sono bulletproof, I don't fuck with you
+Come te lo devo dire, my baby?
+Perché detecto le vibes, detecto le lies
+E tu me le vuoi dire, my baby
+Sono una señorita che parla di vita
+Non solo dirle come c'è riuscita
+Dico cose in faccia come una tipa cattiva
+Però ho un lato dolce come una caramellina
+Io switcho, ritorno sweet, poi ti disfo
+Se faccio qualcosa, poco dopo poi la disfo
+Oh, fuck, devo fare il disco
+Oh, my God, e se poi non mi capiscono?
+Io non cambierò comunque, farò sempre su e giù
+Su e giù fino a quando non ti stancherai di me
+Prima sono dura, poco dopo fragile
+Io non ho paura, però non è facile
+Fare su, poi giù, poi, poi su, poi giù, giù
+Una tipa come me
+Va su, poi giù, poi, poi su, poi giù, giù, giù
+E non sa come uscirne
+Resta qua pure quando il mio umore va down, down, down
+Faccio su, poi giù, poi la mia testa è in burnout, yeah`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Show me love",
+  lyrics: `Hello pretty boy, sono timida, non parlo (nah)
+Ma so che mi vuoi, si vede da quello sguardo (nah)
+Non so se era l′Hennessy, ma sembravi più cool
+So che hai tanti enemies, ma cercavi una boo
+Questo mondo è pieno di fake love, fake friends
+Snake love, ma tu sembri diverso
+Ho bevuto tipo five, six, seven caps, 7 Up
+Ma il tuo ricordo resta
+pre-chorus
+
+ANNA
+Sento il tuo profumo mi si ferma il cuore, boom, boom (boom, boom)
+Boom, boom (boom, boom)
+Vieni qua premi quell'acceleratore, vroom, vroom (vroom, vroom)
+Vroom, vroom (let′s go)
+chorus
+
+ANNA
+Baby, you gotta show me love se mi ami
+And you gotta show me love se ci tieni
+Lui sa che una come me non la potrà fregare mai
+E che non esiste un'altra con le stesse vibes
+Show me love se rimani
+Baby, you gotta show me love, quindi vieni
+Giuro che questo momento vorrei non finisse mai
+Non è solo un sentimento quello che mi dai
+verse
+
+Capo Plaza
+Baby, show me love contro tutto questo male
+Ti do ciò che ho, basta non lo getti a mare
+Stiamo ancora un po', ancora qui
+L′amore non ci basterà, ho i brividi
+E non è solamente un sentimento quello che mi dai
+E che mi fai, un′occasione, prendi e vai
+Notte fonda sul cemento, stavo fuori a un bar
+Prima un passo dopo un altro, ma ora siamo star
+pre-chorus
+
+Capo Plaza
+Baby, give me more fino al massimo
+Che la vita è ancora lunga e non mi fermerò
+Baby, show me love, baby, show me now
+Un secondo passa, è tardi e dopo andiamo in down
+chorus
+
+ANNA
+Baby, you gotta show me love se mi ami
+And you gotta show me love se ci tieni
+Lui sa che una come me non la potrà fregare mai
+E che non esiste un'altra con le stesse vibes
+Show me love se rimani
+Baby, you gotta show me love, quindi vieni
+Giuro che questo momento vorrei non finisse mai
+Non è solo un sentimento quello che mi dai
+outro
+
+ANNA
+Quello che mi dai (che mi dai)`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Mulan",
+  lyrics: `Oh Andry
+Yeah
+Long hair black, come Mulan, Mulan, Mulan, Mulan (yeah, yeah, yeah, yeah, yeah)
+No best friends, sei una puta, puta, puta, puta (nah, nah, nah, nah)
+Come me, nessuna, no, nessuna (brr, no-no)
+Ritenta, avrai più fortuna
+Sono calda come in Honduras (ah-ah)
+Yeah, stase' faccio selezione, scelgo (wow)
+Shakero il contenitore (ah)
+Chissà chi è il fortunato vincitore (who know?)
+Se sta con me gli cambierò l'umore (for sure)
+Non voglio un rapper, manco un attore (nah, nah)
+Voglio quello che fa il muratore (ahah)
+Baby, ho saputo ti pagano ad ore (what?)
+Se vuoi lo faccio per fare l'amore (mhm-mhm), let's go
+Non fare il timido, senza la libido
+Vеrsa più whisky dentro a quella cup (ah-ah)
+Piccolo chimico, ha il fascino tipico
+Ma non pensavo ti fumassi il crack (oh my God)
+Rappеr indemoniati dalla bamba
+Giuro che quasi mi fanno pietà (ah)
+Sognano tutti di stare con ANNA
+Ma nessuno ce la fa, ah
+Very long hair black come Mulan (you know)
+Se vuoi la bad, bad, sarà dura (ah)
+Anche se spendi e spandi e mi compri tanti maki tempura (nah, nah)
+La più forte, più seria, più dura (mhm)
+Di una scema non ha paura (mai)
+Mai pagato in natura
+Giro Milano chiedendo fattura, eh
+Long hair black, come Mulan, Mulan, Mulan, Mulan (yeah, yeah, yeah, yeah, yeah)
+No best friends, sei una puta, puta, puta, puta (nah, nah, nah, nah)
+Come me, nessuna, no, nessuna (brr, no-no)
+Ritenta, avrai più fortuna (go, go)
+Sono calda come in Honduras (Sosa) (ah-ah)
+Vieni da me se il culo non ti cresce
+Venti K sono per le tette (venti)
+Fai la baddie, ma non prendi il pesce
+Tutte passano dal Tony Effe, seh (seh)
+Mi piace la latina che fa la gattina, vende Coca-Cola (gattina)
+Faccia da brava, ma a letto cattiva (grr)
+Mi succhia tutto come una vampira (ah-ah)
+Sono un vero stallone italiano (sì, sì)
+Fumo droga, ascolto Califano (okay)
+Vesto moda, addosso ho vari marchi (uoh)
+Tipo Salvatore Ferragamo (Salvatore)
+Compro alla mia figa gioielli (gioielli)
+Come un vero sugar daddy (sugar daddy)
+Sto tutto fatto, parlo a gesti
+Troppa tuci, ho perso i sensi (Sosa)
+Long hair black, come Mulan, Mulan, Mulan, Mulan (yeah, yeah, yeah, yeah, yeah)
+No best friends, sei una puta, puta, puta, puta (nah, nah, nah, nah)
+Come me, nessuna, no, nessuna (brr, no-no)
+Ritenta, avrai più fortuna
+Sono calda come in Honduras (ah-ah)`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Why U mad",
+  lyrics: `Yeah
+Spendo e spando a mina come una bimba viziata (cash, cash, cash)
+Scrivo "Baddie" sulla borsa personalizzata
+Sento quello che hai da dire, faccio una risata
+Spari, non prendi la mira, baby, mi hai missata
+Lui mi ha hittata forte, vado in studio tutta messa male
+Prenderai le botte da una baddie se sento parlare
+Manda pure il pezzo, non lo sento, non voglio feattare
+Mica ritornate adesso e fate quello che vi pare (ma no)
+Shut up, sto rappando, niente shout-out, sto narrando
+Sheitana sopra il collo, sono in para, sto pregando
+Stacks, stacks, stacks perché non stiamo giocando (flex)
+Facts, facts, facts come stessimo stampando
+Baby, tu sei la worst, io la best, faccio un toast con il cash
+That's why you mad, that's why you mad
+C'è scritto "Louis Vuitton" sulla bag, peace and love with the best
+That's why you mad, mhm, that's why you mad, mhm
+Gli sembro Tomb Raider, rapper vecchietto Joe Biden
+Cambio cappelli sempre, gli dico, "Choose your fighter"
+Son tutte bugiardone, segno sul bugiardino
+Metto nome e cognome con una penna biro, come on
+Lui mi salta addosso come un bimbo che vuole la mamma
+Nata a Ferragosto, il giorno più caldo d'Italia
+Dormo in solitaria, all the boys are liars
+Senti quanto sono brava, senti questa merda impara, yeah
+One, three, four, five, don't call me, bitch, sono offline
+Modalità bye-bye, modalità muay thai
+Queste dureranno sei secondi come dei Vines (come on)
+Se provano a oltrepassare la mia yellow line
+Baby, tu sei la worst, io la best, faccio un toast con il cash
+That's why you mad, ah, that's why you mad
+C'è scritto "Louis Vuitton" sulla bag, peace and love with the best
+That's why you mad, mhm, that's why you mad, mhm
+This is a certified hood classic`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Hello Kitty",
+  lyrics: `Brucio soldi come all'888 Casino
+Sto spendendo un botto, botto, ma so che li rifarò
+Vestiti di Shein, non è che sei veramente una goth
+Lama di Hello Kitty, spargo sangue, è una scena gore
+Avrei bisogno di un medico, 'sti soldi li merito
+Gli sticker di Kuromi sulla carta di credito
+Non voglio questi uomini, sai che io li evito
+Mi devono i milioni, adesso saldano il debito
+Hello Kitty, sono troppo kinky
+Il mio BB non mette gli skinny
+Non sei trendy, sei soltanto una pick me
+È Lelli Kelly, però non siamo bimbi
+Fiocco in testa, andiamo a fare festa
+Anche se ha i soldi, lui non mi interessa
+Ne ho fatti molti, li lancio per terra
+Quando ci parli, giriamo la testa
+Jäger con la cola, ah
+Schimico al McDonald's, ah
+Mi guardano male mentre vedo tutto viola, ah
+Baby, tu devi tenere a bada la tua troia, ah
+Prima che gli tagliamo la testa come i boia
+Ogni puta che mi insulta è così brutta che sta sempre a casa
+Sono distrutta sulla luna, ma senza la NASA
+Il fidanzato menomato che dietro mi sbava
+Meglio se fai la brava (meglio se fai la brava)
+Come Ayesha Erotica, baby, sono iconica
+Passami il succo di frutta, non bevo la tonica
+Non portare quella merda, non sono una tossica
+Troppi tipi di riserva, pure nella tua città
+Avrei bisogno di un medico, 'sti soldi li merito
+Gli sticker di Kuromi sulla carta di credito
+Non voglio questi uomini, sai che io li evito
+Mi devono i milioni, adesso saldano il debito (go)
+Hello Kitty, sono troppo kinky
+Il mio BB non mette gli skinny
+Non sei trendy, sei soltanto una pick me
+È Lelli Kelly, però non siamo bimbi
+Fiocco in testa, andiamo a fare festa
+Anche se ha i soldi, lui non mi interessa
+Ne ho fatti molti, li lancio per terra
+Quando ci parli, giriamo la testa
+Vera baddie, con Sillyelly`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Amore da piazza",
+  lyrics: `Non c'è bisogno che mi parli, boy
+Mi hanno già detto tutto gli occhi tuoi
+Non ho rispetto perché non mi dai
+Ciò che chiedo, non arriva mai
+E sai che non è facile per una baddie come me
+Che va in giro con un tipo che vogliono dead
+Che porta i suoi soldi nella mia borsa Chanel
+E c'ha dei problemi irrisolti col tipo del club
+Entriamo in tuta Nike pink al tuo party lit
+Porto vibes e qualche bitch, ice dentro al mio drink
+Non riesco ad essere chic, mi manca la street
+Dove ascoltavo quelli che adesso mi chiedono il feat
+Vorrei un amore da piazza
+Che mi porti con lui quando esce a fare lo zanza
+Assieme nei giorni bui, matchamo tute di marca
+Cerco tempo per lui, ma già da un po' che mi manca
+Fottuta distanza
+Ha la coscienza sporca come le sue sneaker
+Voleva una risposta, ha ottenuto una lite
+Andiamo senza sosta, a fuoco la marmitta
+Facciamo la bella vita lontani dall'invidia
+Mi dà un bacio al Capri Sun, baby, ne voglio di più
+Spiegami un po' i tuoi tattoo, porta una baddie nell'hood
+Il resto poi si vedrà, se non mi vede mai più
+A me non serve nessuno, non sto mentendo, ti giuro
+Baby tiene una mano sopra il volante
+Mi dice: "Chiudi gli occhi, ti porterò in luogo importante"
+Non ho avuto un'adolescenza normale come le altre
+Cerco sempre un amore che mi dia ancora quelle farfalle
+Vorrei un amore da piazza
+Che mi porti con lui quando esce a fare lo zanza
+Assieme nei giorni bui, matchamo tute di marca
+Cerco tempo per lui, ma già da un po' che mi manca
+Fottuta distanza
+Vorrei un amore da piazza
+Che mi porti con lui quando esce a fare lo zanza
+Assieme nei giorni bui, matchamo tute di marca
+Cerco tempo per lui, ma già da un po' che mi manca
+Fottuta distanza
+Ahahahah, muah`
+},
+
+{
+  album: "Vera Baddie",
+  title: "I got it",
+  lyrics: `Yeah, yeah
+Se cerchi una tipa che abbia il culo grosso come un'air bag, yeah
+Baby, I got it
+Muovono le chiappe come se fosse una gara, Just Dance, yeah
+Baby, I got it
+Io voglio uno stepper, snap back, Snapchat
+Che cosa ti serve? I got it
+Cercami sul server, Denver, gang-gang
+Scrivi, "La più bad-bad", appare
+Io non ho bisogno di approvazione
+Che mi facciano un bonifico, qualche milione
+Questo tipo si pietrifica sotto pressione
+Però, quando poi lo blocco, impara la lezione
+Gli sono salita sopra come equitazione
+Lui cercava di capirmi come un'equazione
+Vuole l'acqua santa addosso come un'acquazzone
+Basta che mi mandi subito la posizione
+Baby, sono explicit, no frigida
+Sei lì che gli dici di digitar
+Portati gli amici, quantifica
+Se non sono tanti, posticipa
+Yeah, sto bevendo del Bacardi rum
+Faccio soldi con la trap, mica con Bidoo
+Siamo dieci nel club, faccio baddie moves
+Una baby americana sembra Betty Boop, come on
+Se cerchi una tipa che abbia il culo grosso come un'air bag, yeah
+Baby, I got it
+Muovono le chiappe come se fosse una gara, Just Dance, yeah
+Baby, I got it
+Io voglio uno stepper, snap back, Snapcha
+Che cosa ti serve? I got it
+Cercami sul server, Denver, gang-gang
+Scrivi, "La più bad-bad", appare
+Giriamo New York come due drilla
+Lei è un vero killa, siamo come cioco e vanilla
+La tua amica, tata Matilda
+La prendiamo in giro con un fake su Tinder
+Fumo su una Nissan, puff, pass
+Lui si fa una pista, bleah, pass
+Non ho tempo per junkies
+Vi mangio la Dunkins, anche alla base è solo "boom, clap"
+He know I got it
+Quindi mi tiene stretta, però scapperò di fretta
+Baby, I got it (come on)
+Ottima scelta, spera solo che non mi scenda
+Baby, I got it, dove devi andare tu? (I don't know)
+Sì, mi devi rispettare, tu sai che
+Chi parlava adesso non parla, honey
+Sono quella vera bastarda, I got it
+yeah
+Baby, I got it
+Muovono le chiappe come se fosse una gara, Just Dance, yeah
+Baby, I got it
+Io voglio uno stepper, snap back, Snapchat
+Che cosa ti serve? I got it
+Cercami sul server, Denver, gang-gang
+Scrivi, "La più bad-bad", appare`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "Million Dollar Babe",
+  lyrics: `(Sono una million dollar baby
+Però dentro I never change)
+È la baddie con MILES
+(Ho il mio cuore seppellito
+Sotto a tutte queste chain
+Ogni cosa della vita
+Per me è sempre un po' più bella
+Potrei fare la cantante
+Oppure fare la modella) (Yeah, yeah)
+Vengo dal niente (you know)
+È normale che sono a disagio se vesto elegante (show)
+Dico sempre che è l'ultima volta, poi lo faccio sempre
+No, non parlo di tipi, parlo delle cifre che spendo (money, money)
+Lo faccio tipo continuamente (yeah)
+No-No-Non mi toccare, sono dinamite (wow)
+Sono una bomba coperta di glitter (oh wow)
+Sono testarda proprio come Christian (yeah)
+Tienimi il cuore, non tenermi testa (wow, wow)
+Ci risentiamo, baby, see you soon (you know)
+Cammino storta come la mia moon (let's go)
+Tu puoi trovarmi dove c'è movida (ah, ah, ah)
+Dietro i paparazzi, scemo, guida (guida)
+Sono una million dollar baby (million dollar baby)
+Però dentro I never change
+Ho il mio cuore seppellito
+Sotto a tutte queste chain
+Ogni cosa della vita
+Per me è sempre un po' più bella
+Potrei fare la cantante
+Oppure fare la modella (oppure fare la modella)
+Voglio che il DJ metta le mie songs (yeah)
+Alza quel volume, turn it on (yeah)
+Son passata dall'essere esclusa
+Ad essere exclusive, imdb.com (you know)
+Guardala, baby, che bad (bad)
+Merita una Kelly per come si muove (wow, wow)
+Qua dentro c'è un caldo che si muore (oh my God)
+Mi amano tutte (oh my God), bionde, rosse, more
+Non mi frega della Fashion Week (nah, nah)
+Questi babbi che si sentono VIP
+Bevo vodka dalla Stanley
+Lui commenta "Troppo stunning"
+Sono al sole che mi asciugo
+E lui mi asciuga più del sole
+Voleva una relazione
+Manco se mi dà un milione
+Sono una million dollar baby
+Però dentro I never change
+Ho il mio cuore seppellito
+Sotto a tutte queste chain
+Ogni cosa della vita
+Per me è sempre un po' più bella
+Potrei fare la cantante
+Oppure fare la modella
+Tutti questi cash non aggiustano il cuore a metà
+Volevo essere donna prima di Dolla $ign
+Sto cercando una cura perché il mio cuore è a metà
+Non la posso comprare con questi dollar signs
+Sono una million dollar baby (million dollar baby)
+Però dentro I never change
+Ho il mio cuore seppellito
+Sotto a tutte queste chain
+Ogni cosa della vita
+Per me è sempre un po' più bella
+Potrei fare la cantante
+Oppure fare la modella
+Sono una million dollar baby
+Però dentro I never change
+Ho il mio cuore seppellito
+Sotto a tutte queste chain
+Ogni cosa della vita
+Per me è sempre un po' più bella
+Vera million dollar baby
+L'ha detto anche Mattarella`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "Don't tell nobody",
+  lyrics: `Don't tell nobody, babe
+Don't tell nobody, no
+Don't tell nobody, baby
+Yeah
+Don't tell nobody, don't tell nobody
+Sì, ci siamo visti, però don't tell nobody
+Mi piace se tieni le tue mani sul mio body
+Però don't tell nobody, don't tell nobody
+Lo sento che mi guardi, mi baci con gli occhi
+Ma non mi lamento, mi piacciono questi giochi
+Don't tell nobody (mai), don't tell nobody (mai)
+Giuralo su mama, baby, don't tell nobody
+Sono le 6 AM, baby, where you at? Voglio darti un kiss (yeah, yeah)
+Non sopporta quando lascio il rosa sopra le sue lips
+Non vuole più dare corda a tutte quante quelle chicks
+Beve Henny, vuole fare solo XXX
+Troppo guapo, dalle popolari, ma sembra un modello
+Viene fuori dalla discoteca col suo motorello
+Non ti affezionare, non pensare che voglia un anello
+Guarda questa collanona, cazzo me ne a me degli euro (yeah, yeah)
+Porta il tuo best friend per la mia best friend
+Metti via quel cellulare, do you understand?
+Se mando un saluto alla figlia di quello dell'hotel
+Ci lascerà fare un party, giuro che non dirà, "Beh"
+Se mi riempiono di flash, ti nascondi
+Ti voglio qui, lo so che bastan due secondi
+Mano sulla gamba tutto il viaggio di ritorno
+Sì, siamo due cani come Lilli e il vagabondo
+Don't tell nobody, don't tell nobody
+Sì, ci siamo visti, però don't tell nobody
+Mi piace se tieni le tue mani sul mio body
+Però don't tell nobody, don't tell nobody
+Lo sento che mi guardi, mi baci con gli occhi
+Ma non mi lamento, mi piacciono questi giochi
+Don't tell nobody (mai), don't tell nobody (mai)
+Giuralo su mama, baby, don't tell nobody
+Don't tell nobody, baby
+Don't tell nobody mai, mai`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "White girl wasted",
+  lyrics: `Io non resto a casa a piangere (na-na)
+Siamo sempre outside (outside)
+Domenica mattina (yeah) sto come Frankenstein (ah-ah)
+Hai portato una bottiglia, ma dimmi, donde estás? (Ah-ah)
+Sì, mi sento Miley Cyrus (ah-ah) perché we can't stop, yeah
+Lasciami stare, sono white girl wasted
+Stasera la tua lei diventa la mia baby
+Non mi so, non mi so comportare da lady
+De-de-dentro il club vado hard, turn the speakers up
+Lasciami stare, sono white girl wasted
+Stasera la tua lei diventa la mia baby
+Oh, won't you stay? Won't you stay with me? (Baby)
+De-de-dentro il club vado hard, turn thе speakers up (speakеrs up)
+Turn the speakers up (speakers up)
+Dice che le serve aria (yeah), lei si chiama Dalia (yeah)
+Fa la sdolcinata, quasi mi viene una caria (na-na-na)
+Il suo tipo è un latin lover, baby, dai, per carità (ma dai)
+Ti sei fidanzata col primo scemo che capita
+A volte mi vorrei dimenticare (ah)
+Prometto che non lo farò mai più (mai, mai, mai)
+Non farmi foto se sto nel locale
+C'è un'alta percentuale che sono white girl wasted
+Lasciami stare, sono white girl wasted (white, white, white)
+Stasera la tua lei diventa la mia baby
+Non mi so, non mi so comportare da lady
+De-de-dentro il club vado hard, tu-turn the speakers up
+Lasciami stare, sono white girl wasted
+Stasera la tua lei diventa la mia baby
+Oh, won't you stay? Won't you stay with me? (Baby)
+De-de-dentro il club vado hard, turn the speakers up (speakers up)
+Tu-tu-tu-turn, è la baddie con MILES
+(Turn the speakers up)`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "Sono io il pass",
+  lyrics: `Oh, stasera, se non mi fai entrare da Gucci, ti piglio a schiaffi
+Eh, no, cazzo, mi devono fare entrare da Gucci
+Non mi serve il pass, sono io il pass
+No-Non mi serve il pass, sono io il pass
+No-No-Non mi serve il pass, sono io il pass
+No-No-No-Non mi serve il pass, sono io il pass (yeah, yeah)
+Non mi serve il pass (nah) perché sono una boss (yeah)
+Porto tutti i miei cash (cash), non pago con il POS (mai)
+Bevo solo tequila (bling), mi comporto da diva (bling)
+Circondata da tipe con il fisico a clessidra (oh, oh, oh)
+Lo sai che sono nata con il timbro sulla mano (trap)
+Tipo che posso entrare ovunque, pure al Vaticano (facts)
+O-O-Ogni sabato sera alzo il PIL di Milano
+Sei una bitch, non ti cago (nah, nah)
+Tengo il drink ed il mic in mano
+Goddamn, goddamn
+Portane ancora, non mi dire quanto costa
+Go-Go-Goddamn, goddamn
+Li devo spendere, sennò fanno la muffa
+No-No-No-No-Non mi serve il pass, sono io il pass
+No-Non mi serve il pass, sono io il pass
+No-No-Non mi serve il pass, sono io il pass
+No-No-No-Non mi serve il pass, sono io il pass (è J)
+Ho chiamato una colf, è di Sarajevo (dell'Est)
+Entro in un palasport, so che sarà pieno
+Il tuo show sold out è la mia data zero (zero)
+Quella bad solo a te (te) chiede tre Kelly, a me l'ha data a zero (tre)
+Sono J come Jesus, il fottuto Messia
+Mi accomodo sugli allori, dove è giusto che stia
+Lei dice, "Non sono tipa da una botta e via"
+Follia, l'ho vista davanti e dietro, BeReal, yeah
+Danza dei soldi, non della pioggia
+Noi con l'Azul ci facciamo la doccia
+Boy, ti chiamo un brother che te lo appoggia
+E poi fa il motorino con le mani, Soulja Bo-
+Goddamn, goddamn
+Portane ancora, non mi dire quanto costa
+Go-Go-Goddamn, goddamn
+Li devo spendere, sennò fanno la muffa
+No-No-No-No-Non mi serve il pass, sono io il pass
+No-Non mi serve il pass, sono io il pass
+No-No-Non mi serve il pass, sono io il pass
+No-No-No-Non mi serve il pass, sono io il pass`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "Catalano",
+  lyrics: `Mhm
+Quel banco non faceva per me, non ho mai avuto un limite
+Mamma lo sapeva che la sua baby è incredibile
+Guardami negli occhi, vedi solo realtà (solo realtà)
+Questa musica trasforma anche le tipe più timide
+La pantera sul mio Cartier mi fa le fusa (mi fa le fusa)
+Soffia ad ogni puta e vicino a lei c'è un Cuban link (yeah, yeah)
+Io non ho studiato l'ipotenusa
+E comunque faccio conti come una cash machine
+Il mio baby parla catalano, per me lascia un amaro
+Si abbassa come il tetto della mia Camaro
+In italiano sa soltanto tre parole, "Fai il bravo"
+Io lo mangio mentre la mia amica mi fa da palo
+Da vecchia sarò una cougar con una gigante casa a Cuba (yeah, yeah, yeah)
+Tu mi starai ancora commentando da casa di cura (bla, bla, bla)
+Mi porto tutte le mie amiche a Fuerteventura
+Sono strafelice, vedi tutta la mia dentatura, ah
+Bitch, please, so che ti piace se lo muovo like that
+Bitch, please, puoi tirare fuori il demone in me
+Di' di sì, ma sono più dietro a uno schermo, sono in HD
+Lancio una freccia nel suo cuore come Cupido (yeah)
+Money maker, sono tutti money maker (money maker)
+Però a questi tipi manca il coraggio (il coraggio)
+Tuffati nel mare, voglio un grosso corallo (yeah, yeah)
+Con me non alzare quella cresta da gallo
+Quelli del tuo tipo non vivono cent'anni
+Quando sarò a Mykonos, chico, non cercarmi (nah, yeah, yeah, yeah)
+Lei manco ti piace, ma comunque ci balli
+Pensi che mi inganni?
+Fai gli occhi dolci peggio di Bambi (yeah, yeah)
+Il mio baby parla catalano quando mi chiama (baby)
+Baby, se muore, è perché sono lontana
+Giuro, mi dispiace, non mastico la tua lingua
+So soltanto che sei un chupapinga, quindi
+Bitch, please, so che ti piace se lo muovo like that
+Bitch, please, puoi tirare fuori il demone in me
+Di' di sì, ma sono più dietro a uno schermo, sono in HD
+Lancio una freccia nel suo cuore come Cupido`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "Cuore in Off",
+  lyrics: `Solo tu mi fai sentire così bene
+Ma, allo stesso tempo, mi fai stare male
+Quella sensazione la conosco bene
+Vuoi solo scappare, yeah
+Ci siamo fatti male, ho fatto tutto da capo, once again
+Questi nuovi tipi sanno solo e soltanto what's my name
+Non sopporto quando parli come se non mi conoscessi
+Ti guardo dentro agli occhi, ma non son più gli stessi
+Sono messa male, male, ed è solamente colpa tua
+Per me tu non sei più la cura
+Per me tu non sei più nessuno
+E mi guardi male, mentre per te ho fatto tutto, tutto
+Ma non credo nel principe azzurro
+Non proverò più love, lo giuro
+Odio come mi fai sentire, ne voglio uscire
+Ma il solo pensiero di te con un'altra bae mi uccide
+No, devo mettere il cuore in off
+Amo la tua voce anche se può far male
+Tutte le mie amiche mi vorrebbero fermare
+Forse ne vale la pena ritornare un'altra volta
+Non è una semplice cotta, è fuori dal normale
+Solo tu mi fai sentire così bene
+Ma, allo stesso tempo, mi fai stare male
+Quella sensazione la conosco bene
+Vuoi solo scappare quando ti fa male
+Quella sensazione la conosco bene
+Ma devi scappare quando ti fa male
+Quando ti fa male`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "Scontrosa",
+  lyrics: `What?
+Pow, pow, pow
+What? What? What?
+What?
+Pow, pow, pow
+Quelle gambe lunghe ad ogni passo fanno un metro (oh my God)
+Si girano tutti se cammina nella metro (yeah, yeah)
+Culo troppo sodo che mi sembra un monumento (pow)
+Labbra tutte lucide che sembrano di vetro (muah, muah, muah)
+Non le serve plastic, merito della mamma (mamma)
+Si mette il rossetto specchiandosi nella lama (bling, bling)
+Non ha tempo di pensare a tutti questi drama (nah, nah, nah)
+Perché a casa ha un padre con problemi di droga
+Mhm, scontrosa, baby è scontrosa
+Viene dalla calle, però è troppo hermosa (pow, pow, pow)
+Vestitino rosa, però è sempre nervosa (pink)
+Con 'sto atteggiamento, baby, chi ti sposa? (Chi?)
+Mhm, scontrosa, baby è scontrosa
+Viene dalla calle, però è troppo hermosa (pow, pow, pow)
+Vestitino rosa, però è sempre nervosa (pink)
+Con 'sto atteggiamento, baby, chi ti sposa? (Chi?)
+Lei mi provoca questa tipa permalosa
+Evoca le tipe questa amica permalosa (vai, vai)
+Convoca l'amica questa tipa permalosa (vai, vai)
+È una scontrosa
+Tipa permalosa e mi provo', e mi provoca
+Vuole litigare, ma con noi non funziona
+Tipa permalosa e mi provo', e mi provoca
+Vai, toma, bebé, posizione anche se
+È una scontrosa
+Mhm, scontrosa, baby è scontrosa
+Viene dalla calle, però è troppo hermosa (pow, pow, pow)
+Vestitino rosa, però è sempre nervosa (pink)
+Con 'sto atteggiamento, baby, chi ti sposa? (Chi?)
+Mhm, scontrosa, baby è scontrosa
+Viene dalla calle, però è troppo hermosa (pow, pow, pow)
+Vestitino rosa, però è sempre nervosa (pink)
+Con 'sto atteggiamento, baby, chi ti sposa? (Chi?)
+Lei mi provoca, però è troppo hermosa
+Evoca le tipe questa amica permalosa (pow, pow, pow)
+Vestitino rosa, però è sempre nervosa (pink)
+È una scontrosa (chi?)
+È una scontrosa (pow, pow, pow)`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "Safari",
+  lyrics: `Yeah, sono sempre on point, non mi metto in posa mai, score
+La-Lancia quel pallone se ti senti come Michael
+Usciamo dal retro, baby, spingi l'antipanico
+Non andare in panico (no-non andare in panico)
+Yeah, chiusa nello stu' (trap), back to back, fumo assai (yeah, yeah)
+Torno a casa e c'è mia mamma (what?) che mi chiede, "Come stai?"
+Lui mi fa il sorriso Nike (wow), mi ha già messo cento like (wow)
+È esperto del movimento come Walter White
+Sono a Hollywood, ho una Betty Boop al mio fianco (yeah)
+Non posso sedermi come se ho il vestito bianco (pow, pow, pow)
+Palleggiando col suo cuore come Rivaldo
+Non mi riesce a trovare come Waldo (where she at?)
+Yeah, sono sempre on point, non mi metto in posa mai, score
+Lancia quel pallone se ti senti come Michael
+Usciamo dal retro, baby, spingi l'antipanico
+Non andare in panico (no-non), non andare in panico
+Calma, baby, non andare in panico
+Ho soldi, soldi e posti dove spenderli (seh)
+Il tuo tipo mi guarda, lo so, non gli sto simpatico
+Ma i numeri parlano, il business è matematica, ah
+Ogni settimana è settimana della moda
+Con ANNA compro Chanel anche se è da donna (Chanel)
+Due mani sopra al volante dell'auto nuova (skrrt)
+Lo sbirro cerca qualcosa, tanto non lo trova (no)
+Metto WAR a palla mentre scanno in Moscova
+Troppi complimenti, c'è sotto qualcosa
+Lei è una bambola, vuole farmi il vudù, ah (ah)
+Non fa l'attrice, però è sempre all'Hollywood (mhm, mhm)
+Yeah, sono sempre on point, non mi metto in posa mai, score (ra-ra-raga)
+Lancia quel pallone se ti senti come Michael
+Usciamo dal retro, baby, spingi l'antipanico
+Non andare in panico (no-non), non andare in panico
+Fatela passare, fatela passare, fatela passare
+Fatela passare, fatela passare, fatela passare
+(Non andare in panico)
+Fatela passare, fatela passare, fatela passare
+Uh, uh, oh, oh
+(Non andare in panico)
+Oh, oh
+Oggi ho scelto te, sali sopra, vieni al tavolo
+Mi dai la tua anima soltanto con un bacio, oh
+Faccio una chiavetta, c'è la fila per il bagno, oh
+Sto uscendo in ciabatte, sto moggando in Monte Napo, oh
+Lei me lo prende in mano come un maniglione antipanico
+Tutte queste escort, sembra che sono scortato, ah
+Se esco una sera di lunedì, diventa sabato
+Spalle in bocca a tutti quando entriamo e quando usciamo, ah
+Tony, ANNA, Astro, Tony, ANNA, Astro
+Ho una palla di C con cui ci faccio canestro
+Bo-Bo-Bottiglie di Azul come fossero acqua fresca
+Alzando 'sti pesos come se fossi in palestra
+Tony, ANNA, Astro, Tony, ANNA, Astro
+(Ra-Ra-Raga) Tony, ANNA, Astro, To-Tony, ANNA, As-
+(MILES) Tony, ANNA, Astro, Tony, ANNA, Astro
+Tony, ANNA, Astro, Tony, ANNA, As-`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "Crystal collo",
+  lyrics: `Crystal, collo fa "bling, bling", rosa come tucibi
+La borsetta che mi porto in spalla
+Gli do uno schiaffo, dopo gira come un DVD (pow, pow)
+Quello scemo deve starmi alla larga
+Poppin' bottles fino a che sono le 6:00 AM
+Baby, sai che non sono mai stanca
+Sono piena di Givenchy e Louboutin (yeah)
+Ogni giorno chiama il tipo della banca (you know)
+Non sono sua madre, ma mi chiama "mama"
+C'ho i capelli blu come Loredana
+Fumo questa kush, viene da Ketama (yeah)
+Sei rimasta sopra il bus, scema, fai la brava
+Baby vuole esser la mia fidanzata
+C'ha i capelli neri con gli occhi da gatta
+Le ho buttato via la borsetta di Zara
+Se ne torna a casa tutta brandizzata (yeah)
+Jenny from the block la mia amica dell'hood
+Noi non siamo delulu, mai siamo piene di loot
+E per tutti questi cani non abbiamo mai love
+Quando sente la mancanza, riempie una 7 Up
+Si sentiva la mancanza di una come me, mhm-mhm
+L'industria ha bisogno di una come me (mhm)
+Voglio svoltare, ribaltare lo showroom
+Rovesciare tutti i soldi, poi nuotarci come se fosse una pool
+Yeah, casinò, casinò, voglio andare al casinò
+Punto sopra al rosa quando gioco alla roulette
+Mi fermano alla dogana con in mano uno stack
+E a fianco c'ho un criminale con le Air Force black
+Baby, guida, ci proteggerà il Cristo che ho al collo
+A duecento all'ora che stiamo pompando i Dogo
+Questa merda è inutile, fa peggio della coca
+Il lusso non passa mai di moda
+Crystal, collo fa "bling, bling", rosa come tucibi
+La borsetta che mi porto in spalla
+Gli do uno schiaffo, dopo gira come un DVD
+Quello scemo deve starmi alla larga
+Poppin' bottles fino a che sono le 6:00 AM
+Baby, sai che non sono mai stanca
+Sono piena di Givenchy e Louboutin
+Ogni giorno chiama il tipo della banca (yeah, yeah)
+Mi piace quel tipo che fa "ra-ta-ta-ta"
+Vuoi tenere la pistola nella borsa J'Adior
+Non aveva mai bevuto Moët & Chandon
+Dalle popolari lo porto allo Chateau Marmont
+Baby, guida, ci proteggerà il Cristo che ho al collo
+A duecento all'ora che stiamo pompando i Dogo
+Questa merda è inutile, fa peggio della droga
+Il lusso non passa mai di moda
+Crystal, collo fa "bling, bling", rosa come tucibi
+La borsetta che mi porto in spalla
+Gli do uno schiaffo, dopo gira come un DVD
+Quello scemo deve starmi alla larga
+Poppin' bottles fino a che sono le 6:00 AM
+Baby, sai che non sono mai stanca
+Sono piena di Givenchy e Louboutin
+Ogni giorno chiama il tipo della banca
+Non sono sua madre, ma mi chiama "mama`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "U like me",
+  lyrics: `(Like me
+Quando tu mi chiami "Barbie"
+E lo vedo che mi guardi)
+Yeah, yeah, yeah (ah-ah)
+Look at me now, sto fittando Moschino
+Davvero crazy la merda che vivo
+Ho fatto un test, è uscito negativo
+Lui fa il bambino, io non voglio un bambino
+Sopravvivendo tra tutti 'sti demons
+Perché sa tutto di me tipo DIGOS
+Mi piace lui, faccia da ragazzino
+Sa che non sbaglia perché lo cestino
+Puoi fare finta, ma tanto io so che you like me
+Sai che vado crazy quando tu mi chiami "Barbie"
+Siamo dentro al club e lo vedo che mi guardi
+Credi ancora mi importi, ma non sai che ti sbagli
+La mia nuova casa sembra quella di un VIP
+Prossimamente sarò su MTV
+Lui non sa che non controlla una wild
+Io non lo faccio giocare a The Sims
+Io non mi fido di tutte 'ste troie
+Parlano male, ti chiamano "sis"
+A ventun anni ho comprato un Range Rover
+Finally rich come Chief Keef, ah
+Sto pensando ancora a come mi guardavi (mi guardavi)
+E adesso, my baby, vedo tutto a scatti (tutto a scatti)
+Ma in giro gli dici che tu, no, non mi conosci (my God)
+Però quando fai soldi (my God), tanto i problemi li scordi (let's go) (let's go)
+Puoi fare finta, ma tanto lo so che you like me (you like me)
+Sai che vado crazy quando tu mi chiami "Barbie" (mi chiami "Barbie")
+Siamo dentro al club e lo vedo che mi guardi (you see me, see me)
+Credi ancora mi importi (sì, sì), ma non sai che ti sbagli (ah-ah, ah) (let's go)
+Puoi fare finta, ma tanto lo so che you like me (you like me)
+Sai che vado crazy quando tu mi chiami "Barbie" (mi chiami "Barbie")
+Siamo dentro al club e lo vedo che mi guardi (you see me, see me)
+Credi ancora mi importi (mhm-mhm), ma non sai che ti sbagli (mhm-mhm)`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "Benihana",
+  lyrics: `Stai parlando troppo, baby girl, let's get some money
+Mi ha scritto una lettera, ci ho già fatto un origami
+Ecstasy, io ti mando in ecstasy, papi (yaah, yeah, yeah)
+Ecstasy, le pupille grandi se mi guardi (oh, oh)
+London boy, mi dice sempre: "Wagwan?"
+Giuro, non mi piace se non è un bad man (yeah)
+Ieri sera ho fatto schifo dentro il locale (oh my God)
+Mi sveglio alle due con la voce di Darth Vader (yeah, yeah, yeah)
+Work it come Rihanna
+Sembro americana sopra un fuori strada
+Dammi i soldi e dammi pure la fama (boy)
+Dolce&Gabbana, baci di dama
+Tutti quanti vogliono la million dollar
+Guarda i miei follow, guarda che folla
+Si prendono male se non lascio la collab
+Come il mio baby se mi metto la gonna (yeah)
+Quelle troie posson piangere davanti alla TV (ueh, ueh)
+Look at me, look at you, sono allergica (yeah), etciù (yeah)
+Vuoi provare a camminare un giorno dentro queste shoes
+O ti piacerebbe soltanto indossare i miei jewels? (Yeah)
+So che è facile parlare di me, ma se tu fossi me (bla, bla)
+Quando sei sul palco, giuro che te la fai sotto (giuro)
+Sto ridendo troppo questi giorni, I swear (ah-ah-ah)
+Pur di farmi ingelosire guarda come si è ridotto (mamma mia)
+Tasche piene tipo chubby bunny challenge (yeah, yeah)
+Le bambine guardano, no Disney Channel
+Ero solamente quella quindicenne (yeah, yeah)
+Ora su un Defender, un mezzo importante
+Rapper non smette di guardarmi
+Scrive: "What you doin'?" quando si fa tardi (yeah, yeah, yeah)
+Non mi posso più fidare di nobody
+Non voglio un boyfriend, questi tipi sono tutti fuori (oh my God)
+Work it come Rihanna
+Sembro americana sopra un fuori strada (mhm, mhm, mhm)
+Dammi i soldi e dammi pure la fama (boy)
+Dolce&Gabbana, baci di dama
+Tutti quanti vogliono la million dollar
+Guarda i miei follow, guarda che folla
+Si prendono male se non lascio la collab
+Come il mio baby se mi metto la gonna (yeah)
+Chica, sali sul pick-up (yeah), sali sul pick-up (yeah)
+Fai cadere il culo in basso, dopo pick it up
+Giro per la playa con le Gucci flip-flop (yeah, yeah)
+Non provare a postare il mio culo sopra TikTok (nah, nah, nah)
+Vado hard sulla base, siamo stanche
+Non posso riposare perché, baby, I've been workin' (work, work, work)
+Da bambina volevo esser come Rihanna
+Metto questi rapper sulla brace tipo Benihana
+Work it come Rihanna
+Sembro americana sopra un fuori strada
+Da-Dammi i soldi e dammi pure la fama (boy)
+Dolce&Gabbana, baci di dama
+Tutti quanti vogliono la million dollar
+Guarda i miei follow, guarda che folla
+Si prendono male se non lascio la collab
+Come il mio baby se mi metto la gonna`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "Veleno",
+  lyrics: `Sì, lo so che sembro sweet (I know)
+Sono una candy nella carta (yeah)
+La vuole strappare e poi tenere nella tasca (mhm, mhm, mhm)
+Sì (sì), guarda come cambia faccia (ah)
+Felice come un bambino se è tra le mie braccia (oh baby)
+No, non sottovalutare il lato negativo (no)
+Se non ci sono, tu non sai stare tranquilo (nah, nah)
+Se siamo stati insieme, era solo una demo (yeah, yeah)
+Due maleducati, neanche "grazie", "prego" (let's go)
+Come veleno
+Goccia dopo goccia ti ammalo
+Goccia dopo goccia ti uccido
+Come veleno
+Bacio dopo bacio è più amaro
+Mi abbandono a questo destino
+Se vuoi un'altra dose di love
+Baby, let me know (let me know, let me know)
+Tanto lo so che, se si tratta di me
+Non sai dire "no" (non sai dire "no")
+Posso tirarti su, posso buttarti giù quando esageri
+Spogliami te e facciam litigare i nostri diavoli
+Il veleno che entra nel tuo corpo se ti bacio
+Ora vuoi il mio nome sul braccio
+Perché da quel giorno che hai provato ti sei molto ossessionato
+Goddamn, you can leave me alone
+Odio quando sei avvelenato e mi rovini tutto quanto
+Te lo giuro, sei un maldito cabrón
+Cosa han detto di me? Cosa han detto di noi?
+Io sono il tuo debole, non fare il playboy
+So che vuoi giocare, quindi metti il coin
+Ovvio che voglio giocare con un pretty boy (nah, nah, yeah)
+Siamo chiusi nella stanza che gira come a Gardaland
+Domani daremo la colpa al veleno
+Non sei più qui, ma ho ancora in bocca l'amaro
+Spero che rimanga quando sarai lontano, ogni bacio è
+Come veleno
+Goccia dopo goccia ti ammalo (yeah, yeah)
+Goccia dopo goccia ti uccido
+Come veleno
+Bacio dopo bacio è più amaro (yeah, yeah)
+Mi abbandono a questo destino
+Se vuoi un'altra dose di love, baby, let me know (let me know)
+Tanto lo so che, se si tratta di me, non sai dire "no" (no)
+È la baddie con MILES`
+},
+
+{
+  album: "Million Dollar Babe",
+  title: "Honey",
+  lyrics: `È la baddie con MILES
+Yeah
+Sono in studio, lui mi aspetta fuori (uh-uh-uh)
+E mi porta a spendere i miei money (uh-uh-uh)
+Non mi serve che mi porti i fiori (uh-uh-uh)
+Tantomeno che mi chiami "honey" (uh, uh, uh-uh)
+Lui è tutto Chrome, io tutta Chanel (tutta Chanel)
+Dopo due giorni, baby, I wish you well (honey, honey, honey)
+Non mi facevi entrare, adesso salto la fila (oh my God), yeah
+Scema guarda male, la faccio accompagnare all'uscita
+Nuovo short di Shein, non è Y2K, nah, nah, nah, nah
+Sono vanitosa come Sharpay, ah-ah-ah-ah
+Sei del mattino, walk of shame, shame, shame, shame, shame
+Lui non mi può vedere, grida: "Mayday-day-day-day-day" (yeah)
+Sono in studio, lui mi aspetta fuori (uh-uh-uh)
+E mi porta a spendere i miei money (uh-uh-uh) (ah, ah)
+Non mi serve che mi porti i fiori (uh-uh-uh) (ah, ah)
+Tantomeno che mi chiami "honey" (uh, uh, uh-uh)
+Ho-Ho-Ho-Ho-Ho-Ho-Ho-Honey
+Ho-Ho-Ho-Ho-Ho-Ho-Honey, honey
+Ho-Ho-Ho-Ho-Honey
+Ho-Ho-Ho-Ho-Ho-Ho-Honey, yeah
+Dice che sono il suo sole
+Va in depressione se esco dalla sua vita, muore (yeah)
+Fanculo quel professore
+Torno a lezione con la borsa di alligatore (ah-ah)
+Io non ho mai detto: "Sissignore" (nah, nah)
+Sono io stessa l'istituzione
+Calda come la mia giacca in visone
+Non me l'ha comprata un viscidone
+Non vi ho mai prese d'esempio (nah, nah)
+Per me voi siete uno scempio (nah, nah)
+Non mi piace la tua nuova song
+Meglio tre minuti di silenzio (shh, shh, shh)
+Non mi prendevi sul serio (why?)
+Adesso ascoltami in stereo (vai)
+Non ho tempo di gestire il tuo love (yeah, yeah)
+Ma puoi guardarmi mentre splendo (yeah)
+Sono in studio, lui mi aspetta fuori (uh-uh-uh) (lui mi aspetta fuori)
+E mi porta a spendere i miei money (uh-uh-uh)
+(Mi porta a spendere i miei money)
+Non mi serve che mi porti i fiori (uh-uh-uh)
+Tantomeno che mi chiami "honey" (uh, uh, uh-uh)
+Non sono sweet (Ho-Ho-Ho-Ho-Ho-Ho-Ho-Honey)
+Non sono sweet come honey (Ho-Ho-Ho-Ho-Ho-Ho-Honey, honey)
+Non sono sweet (Ho-Ho-Ho-Ho-Honey)
+Non sono sweet come honey (Ho-Ho-Ho-Ho-Ho-Ho-Honey, honey)
+Non sono sweet (ah, ah, ah) (Ho-Ho-Ho-Ho-Honey)
+Non sono sweet come honey (Ho-Ho-Ho-Ho-Ho-Ho-Honey, honey)
+Non sono sweet (non sono sweet) (Ho-Ho-Ho-Ho-Honey)
+Non sono sweet come– (muah) (Ho-Ho-Ho-Ho-Ho-Ho-Honey)
+Non sono sweet (Ho-Ho-Ho-Ho-Ho-Ho-Honey, honey)
+Non sono sweet come honey`
+},
+
+{
+  album: "Feat",
+  title: "Obsessed",
+  lyrics: `Ehi
+
+Chiedo alla colf dove ho messo i miei money
+Ieri notte non ero cosciente delle mie azioni
+Cento, poi mille, diventati milioni
+Ora senti la mia voce, senti il suono dei soldi
+
+Sono ossessionato dai tuoi modi
+Da come ti vesti e come metti le stories
+Spesso abbiamo fatto sesso con gli occhi
+Dici di amare lui, ma è con me che ci scopi
+
+Quindi, c*zzate a parte
+Lei è la mia lei solo se indossa un Cartier
+Love, Panthère, Trinity, oppure Santos
+G-Wagon bianco sembra un clone di Star Wars
+
+Sei la mia Eva tutta piena di diamonds
+Hai morso la mela anche se ci ha avvelenato
+Io per te vado matto, tu sei il mio rompicapo
+Sei il mio boccone amaro, o ti amo o ti sparo
+
+Non è colpa mia se tu l’hai tradito
+Ma io ho sempre fatto ciò che mi han proibito
+Se il bene è noioso, allora scelgo il rischio
+Tanto non ho mai avuto un posto in paradiso
+
+Non mi va di stare al phone, non mi va di dire no
+Quindi fumo un altro po’, quindi versa un altro po’
+Sto veleno ora ha un gusto speciale ed io lo so
+Ed è per questo che ci casco, io con te sono
+
+Obsessed, obsessed
+Obsessed, obsessed
+
+Dalla prima volta lui si era già affezionato
+In modo carino, per non dire ossessionato
+Io ho detto “non sono proprio il tipo, chiaro?”
+Non è mai per sempre come i Negramaro
+
+Sto brillando troppo, una stella
+Ho un letto sopra cui dormire, che li spenda o non spenda
+Se vale la pena, trova un posto in agenda
+Mi bacia come se vuole un posto in azienda
+
+Sì, sono carina, ma ho le brutte facce attorno
+Fanno “bam, bam, bam” come il pezzo di Banfy
+Tutte queste tipe mettono video sull’Audi
+Se si lasciano col tipo, fanno un GoFundMe
+
+Resto principessa dentro un mondo di squali
+Son fatta così, chico, mi ami o mi spari?
+Salvo la città, rimetto in riga questi cani
+Non serve che parlo, basta un gesto come Khaby
+
+Mentre lei ti guarda, vedo che mi guardi
+Look at me, look at me, look at me, look at me
+Mentre lei ti tocca, baby, chiudi gli occhi
+You feel me? You feel me? You feel me?
+
+Sono obsessed, mmm
+Col tuo sguardo obsessed, mmm
+Per te divento una dancer, mmm
+E mi lancia quei money, money, money, money
+
+Non è colpa mia se tu l’hai tradito
+Ma io ho sempre fatto ciò che mi han proibito
+Se il bene è noioso, allora scelgo il rischio
+Tanto non ho mai avuto un posto in paradiso
+
+Non mi va di stare al phone, non mi va di dire no
+Quindi fumo un altro po’, quindi versa un altro po’
+‘Sto veleno ora ha un gusto speciale ed io lo so
+Ed è per questo che ci casco, io con te sono
+
+Obsessed, obsessed
+Obsessed, obsessed`
+},
+
+{
+  album: "Feat",
+  title: "Push it",
+  lyrics: `Gyeah, gyeah, gyeah, gyeah
+Gyeah, gyeah, gyeah, gyeah
+Gyeah, ah, ah
+Merda grezza, non è il Tuca Tuca
+Kid Yugi, ho l'intelligenza emotiva di un gulag
+Seicento euro di tequila, io non bevo sambuca
+Invito la mia ex a cena, all'ultimo le do buca
+Cinturino in gomma, quadrante Paul Newman
+Sono entrato nella scena, le bombe di Truman
+Paste grigie, dalla bocca mi esce la schiuma
+Non toccare la padella, sta a mezza cottura
+Cade sempre il sale a tavola e porta sfortuna
+Sono a Milano coi soldi, mi sento una sciura
+Lei lo tiene sempre in bocca, tra un po' me lo sciupa
+La paura fa novanta, lei a novanta fa paura, ah
+Quando fumo l'oppio, vedo Kubla Khan
+Ho la violenza intorno come un hula hoop
+Mi diverto sotto effetto come un bimbo al luna park
+'Sto gennaio ho già fatto un milione e dico, "Uh-la-la, uh-la-la"
+Pu-Pu-Pushing to the limit, sto in giro coi cattivi
+Non ascolto i miei amici, mi fido solo di Siri
+Fotte un cazzo di schiacciarvi, dimmi grazie se respiri
+X, X, X sembra la testa di Stewie
+Pushing to the limit, fanculo la TV
+Alle sette del mattino siamo tutti iperattivi
+Chiamaci se ti serve, siam sempre operativi
+Combattere e vincere sono i miei imperativi (ANNA, yeah, yeah, yeah)
+Io mi spingo sempre al limite, la mia scarpa è limited
+Guarda cosa fa l'invidia, zia, sei verde cimice
+Esco dal locale che mi sento Richie Rich
+Con la borsa di Givenchy tutta piena di venti
+Tu puoi beccarmi alla Praja che sciabolo, lui mi guarda e dice, "Sciamene"
+Vorrebbe fare un triangolo, un quadrato, un esagono
+Salgo in piedi sopra il tavolo, non chiedo scusa se esagero
+La tequila mi rende un demonio, quasi mi ci tuffo come Ponyo
+Ho una nuova whip, Camaro pink
+La mia amica finisce l'amaro in un blink (oh wow)
+Devo fermarla o diventa violenta, mica diventa una freak
+La mia vita è solamente sleep, club, drink, poi repeat
+Volevo esser l'MVP perché fare questo per me, giuro, è everything
+Yeah, pushing to the limit (you know)
+In giro con le bitches (you know)
+Lui mi rincorre sempre come Silvestro con Titti
+Fotte un cazzo del tuo tipo, sta pelando come Stewie
+Salgo sul tuo disco, baby, raddoppio gli streaming, muah (yeah, yeah)
+Pu-Pu-Pushing to the limit, sto in giro coi cattivi
+Non ascolto i miei amici, mi fido solo di Siri
+Fotte un cazzo di schiacciarvi, dimmi grazie se respiri (fanculo)
+X, X, X sembra la testa di Stewie
+Pushing to the limit, fanculo la TV
+Alle sette del mattino siamo tutti iperattivi
+Chiamaci se ti serve, siam sempre operativi
+Combattere e vincere sono i miei imperativi`
+},
+
+{
+  album: "Vera Baddie",
+  title: "Desolèe",
+  lyrics: `È la baddie con MILES
+(Mhm-mhm, mhm-mhm)
+Yeah
+Mi sono persa dentro a questa festa
+Ti son venuta a cercare dopo il terzo mezcal
+Solamente con te non so fare la tosta
+Non c'è nessuno che può domare una leonessa
+Sto facendo m'ama, non m'ama, non m'ama
+Con delle banconote da cinquanta, le lancio tutte in aria
+Quando mi chiamavi, "Mama, mama"
+Non pensavo che avremmo mandato tutto all'aria
+Stasera io non faccio come si deve
+Faccio vedere a tutti come si beve
+E te lo giuro che non ti scrivo nemmeno
+Se ad agosto vedo cadere la neve
+Vuoi fare il loco, ma io sono più loca di te
+Non farmi andare in quella modalità
+Non ti comportare come fossi un bebè
+Se ci incontriamo, non è casualità
+Non mi vuoi vedere, allora peggio per te
+Chiamare un altro, però, cosa mi dà?
+Io non chiedo scusa, non sono désolée
+Dice che dovrei fare meno la star (yeah)
+Fammi una pic, vanno bene tutti gli angoli (take a picture)
+Tutta Dior, sembro una bambola, ah
+Vieni a parlarmi tu, non stare lì
+Ma fai attenzione, c'è il mio ex che svalvola
+Son tutta messa, io non bevo Nero d'Avola
+Ed è il motivo per cui vengono al mio tavolo
+Non farti illudere da questo rosa bubblegum
+Se mi fai male, giuro che farò il double (on God), yeah
+Stasera io non faccio come si deve (vai)
+Faccio vedere a tutti come si beve (vai)
+E te lo giuro che non ti scrivo nemmeno
+Se ad agosto vedo cadere la neve (vai, vai)
+Vuoi fare il loco, ma io sono più loca di te
+Non farmi andare in quella modalità
+Non ti comportare come fossi un bebè
+Se ci incontriamo, non è casualità
+Non mi vuoi vedere, allora peggio per te
+Chiamare un altro, però, cosa mi dà?
+Io non chiedo scusa, non sono désolée
+Dice che dovrei fare meno la sta- (yeah)
+Di giorno sai che non ti voglio (nah, nah, no, never)
+Ma, quando è notte, io mi attivo
+Lo sai bene quello che voglio, yeah
+Con me non puoi fare il cattivo
+Vuoi fare il loco, ma io sono più loca di te
+Non farmi andare in quella modalità
+Non ti comportare come fossi un bebè
+Se ci incontriamo, non è casualità
+Non mi vuoi vedere, allora peggio per te
+Chiamare un altro, però, cosa mi dà?
+Io non chiedo scusa, non sono désolée
+Dice che dovrei fare meno la star
+(Star, star, star, star)
+(Star, star, star, star)`
+},
+
+{
+  album: "Feat",
+  title: "Anelli e collane",
+  lyrics: `Il ragazzo si incazza, la tipa mi segue
+Arrabbiati con lei, non pigliartela con noi
+Sono fatto così, fumo dry tech sopra una Bentley
+Non sono morto ai diciassette, muoio ai ventisette
+Fotto solamente con le baddies, metto roba trendy
+Lei viene, va sturdy, bagna il lenzuolo di Fendi
+Poi mi chiama sciocco, sono ricco però la borsa è tarocca, stronzo
+Tratto bene queste tipe o si innamorano
+Questa borsa è real, l'ho pagata una follia
+Se la fotti chiamo Artie, non chiamo la polizia
+Sto con un gruppo di Barbie e bastardi in mezzo alla via
+Lui continua a stalkerarmi, lo ingaggiano nella CIA
+Porto queste hoes in passeggino, niente baby mama
+Tutto quello che hai sentito in giro non è verità
+Ma gli tornerà tutto quello schifo che si meritava
+Scusa se ho un atteggiamento ostile, non son delicata
+Vera baddie, cento cento certified
+Sono rinchiusa dentro al bando con Sad e Artie 5ive
+Non ho mai detto cazzate dentro questi file
+Il tuo boy grida le barre ai miei concerti live
+Ai miei concerti live sputo barre calde appena fritte
+E più della figa amo il profumo delle alette fritte
+È proprio figa, sembra nata per curare i figli
+Uso il filtro della sizza, fumo coi marocchini
+Quando la scopo morde con la bocca gli orecchini
+Ti tolgo i vestiti come sbuccio mandarini
+Sfilo il preservativo, in Italia vanno in cerca del mandingo
+Se grida troppo do uno schiaffo educativo
+Yeah, quando non lo sanno fare possono solo copiarmi
+Ma non sanno ancora entrate nel mood
+Baby, non guardarmi, sto in giro con i bastardi
+Che non sono ancora usciti dall'hood
+Anelli e collane, era tutto di rame
+Adesso ho diamanti e zaffiri, sono blu
+Baby, non lo fare, non prendermi il cellulare
+Perché ci rimani male solamente tu
+Se porto rime in inglese, vi insegno lo slang
+Pure tua nonna diceva, "Sono la più bad"
+Bambine che ballano, sembra una baby dance
+Non voglio il tuo baby dad, per me sei più pretty te, muah
+Dentro e fuori, Fabrizio Corona (grr-pow)
+Fumo dentro una Toyota Corolla
+Mette collane in corallo, suo padre è andato disperso
+Porto le tipe in Bicocca così vedono l'inferno
+Porto i ragazzi a Spezia, non sanno da dove vengo
+Sguardo da fototessera, inverni passati al freddo
+Baddie, per entrare metti una bandana red al neck
+E portami dieci tipe del tuo ghetto, bao
+E le mostro il paradiso, baby viene, tocca il cielo
+Fai un provino e vediamo se ci sta tutto
+Nati per regnare come la famiglia Windsor
+Tocchi Annina e scoppi come un ordigno
+Yeah, quando non lo sanno fare possono solo copiarmi
+Ma non sanno ancora entrate nel mood
+Baby, non guardarmi, sto in giro con i bastardi
+Che non sono ancora usciti dall'hood
+Anelli e collane, era tutto di rame
+Adesso ho diamanti e zaffiri, sono blu
+Baby, non lo fare, non prendermi il cellulare
+Perché ci rimani male solamente tu`
+},
+
+{
+  album: "Feat",
+  title: "Soldi arrotolati",
+  lyrics: `Ah-ah
+Cash-ca-ca-cash co-come se piovesse (yeah)
+Ah-ah (okay), okay (okay)
+Sto con Natalie e Tanisha sopra un'auto a stelle e strisce
+Manco mi capisce, mi ama, lo fa per finta
+Borsello tarocco, mio fratello ti fa il pacco
+Sono il goleador, prima punta nell'attacco
+Erba, no tabacco, lo so che lo vuole tutto
+La tua tipa è puta, lo so, si è passata tutti
+Mio fra' scappa dall'accusa, sfreccia senza paraurti
+Piuttosto contro tutti, non lo faccio il paracu–
+Smetti con la droga, non ti mantieni da solo
+I tuoi amici sono babbi, fanno solo da decoro
+Li vedo come mentono, io amico di nessuno
+Tu sei amico un po' di tutti e poi te l'hanno messo in culo
+Gioco ancora per la coppa, scopo forte come Rocco
+Lo sai, non parlo troppo, resto zitto e ti dimostro
+Sono Capo, muovo sei zeri e mi basta un dito solo
+Ci hai provato, ma torni a piedi, trova un nuovo lavoro
+Sto coi Vatos, la faccia da rapina
+Facciamoci i miliardi, poi in America Latina
+Lei nel letto è una maldita, sono io il suo preferito
+Sono le sei di mattina, ma non abbiamo finito
+Dammi i soldi o non ci salgo sopra al palco (sopra al palco)
+Mucho cash, cash nella nuova Louis Vuitton
+Soldi in tasca arrotolati senza elastico (senza elastico)
+Troppi flash, flash, sto con Monica e Nicole
+Ah-ah, mami, muovilo che mi viene un infarto (mami, muovilo)
+Sono bad, bad, gli dico: "You know?"
+Le tue curve sembra le ha fatte Picasso, baby
+Faccio il cash test, baby, let's go (ah-ah)
+Lui fa il gangster, ma con me è un bambino (yeah)
+Quando stiamo soli, vuole starmi vicino (oh) (shh)
+Ama se faccio la cattiva
+La baddie (yeah), la diva (yeah), alle tre di mattina (yeah, yeah)
+Mi piace come mi guarda quando è tutto high (wow)
+Divento più wet se prima fumiamo dry (uh)
+Soldi arrotolati nell'intimo Yamamay
+L-L-Luca ha scelto la tipa giusta per queste vibes (ANNA)
+Bello il culo grosso, però non hai talento (scema)
+Io avrei fatto un altro investimento (ah-ah)
+Mi dispiace, lo siento (muah)
+Deve essere dura vedermi da zero a cento
+Lei (ah-ah) si sente dei nostri, però è soltanto una groupie (ma dai)
+Che dà più importanza ai suoi followers che al suo booty (ah-ah)
+Baby, sono moody (ah), cambio in due minuti (ah)
+Se mi gira il cazzo, caccio te e i tuoi amici brutti (get out the way)
+Dammi i soldi o non ci salgo sopra al palco (sopra al palco) (bitch)
+Mucho cash, cash nella nuova Louis Vuitton
+Soldi in tasca arrotolati senza elastico (senza elastico)
+Troppi flash, flash, sto con Monica e Nicole
+Ah-ah, mami, muovilo che mi viene un infarto (mami, muovilo)
+Sono bad, bad, gli dico: "You know?"
+Le tue curve sembra le ha fatte Picasso, baby
+Faccio il cash test, baby, let's go (ah-ah)
+Ah-ah`
+},
+
+{
+  album: "Feat",
+  title: "Felpa nera",
+  lyrics: `Felpa nera, occhiali scuri, panta black (black)
+Tu mi vuoi dare del goofy ass e poi mi sembri una groupie nel back (back)
+Whippin' con il Moulinex, ma gira troppo poco, fra'
+Il tuo disco non lo ascolto perché sono tutte next
+Ted Ryan back again
+In piazza coi ragazzi come quelli de La Haine
+Ho una call alle tre con il boss di Moncler
+So bene che i contatti li puoi fare solo con il savoir-faire (faire)
+I miei fanno l'agguato con il flow
+Come Law con i nunchaku (uh-uh), fra'
+È assodato che ha sognato quel soldato
+Io assoldato a Waterloo (ah), assordato dal tuo show (ehi)
+Asso-asso la mia mano, ma la gioco GTO (poh, poh)
+Nell'industria musicale la Suburra criminale (uh)
+In piazza fanno cori come la curva in finale (Tedua)
+Siamo tutti quanti seri sul mio yacht da trenta metri (ehi)
+Che fare i milionari non è un gioco da scemi (ehi, ehi)
+Drilliguria Gang Spilli (gang)
+Shuriken, booty fat, Lilli (gang)
+Squilli sul mio cell, dimmi (gang)
+PDF le mie shoes, spinning (uh)
+Anna Pepe insieme a Wild Bandana team
+Questo è calcio femminile come Aitana Bonmatí (uah)
+Drilliguria, cash winnin' (uh)
+VVS (yeah, yeah), torre Eiffel, brilli (ANNA)
+Yo, felpa nera (uoh), lui mi vede, ha la faccia bianca (yeah, yeah)
+Il mio flow è in forma (sì), il mio flow ha la pancia piatta (uah, uah)
+Ho fatto un po' di grano, ma non sono rilassata
+La mia amica ha solamente Dio con sé, fa una shahādah (sì, sì)
+Mai scesa a compromessi, nah (nah, nah), non ho fatto patti (mai)
+Ti hanno firmata quattro discografici arrapati (troia)
+Arrivo da Cavalli che mi sento una cavalla
+Sì, mi sento una Kardashian, ma la versione più zarra (oh my God)
+Vuoi il mio beef perché sai che (eh) questo beef è Wagyu (mhm-mhm)
+Faccio la bella vita, bevo a canna dalla Magnum (glu, glu)
+Ti mando in depressione (ah, ah), baby girl, ti serve il Valium (vai)
+E per darvi una lezione serve ANNA (vai), serve Mario (vai, vai, vai)
+Mi pompavo "Pugile" (pauh), a scuola mi usavan da pungiball (pauh)
+Mo mi stanno tutti quanti addosso perché luccico (suca)
+Te lo giuro, vengo veramente da un buco (lo giuro)
+E se non esci da lì (yeah), sei veramente fottuto (fanculo)
+Drilliguria Gang Spilli (gang)
+Shuriken, booty fat, Lilli (gang)
+Squilli sul mio cell, dimmi (gang)
+PDF le mie shoes, spinning (uh)
+Anna Pepe insieme a Wild Bandana team
+Questo è calcio femminile come Aitana Bonmatí (uah)
+Drilliguria, cash winnin' (uh)
+VVS, torre Eiffel, brilli
+Questa è la shit più esclusiva (that's SHUNE, am I right?)
+Ryan Ted mixtape`
+},
+
+{
+  album: "Feat",
+  title: "Vetri neri",
+  lyrics: `Sto con un bad boy che gira in Mercedes-Benz
+Oh, my love, oh, my love
+Baby, baby, stasera ti aspetto in hotel (okay, AVA)
+Cerco di scordarti, ma so che non riuscirò
+Baby, baby, sarai per sempre il mio primo love
+Sei rimasto in strada, io non ci torno da un po'
+Vetri neri se giriamo nel retro del Porsche
+Stasera ho uno show, ma sa che ci becchiamo later (later, later)
+Ho perso la voce a urlargli contro, farò playback (playback, playback)
+Non pensavo quello che ti ho detto, stavo faded (faded, faded)
+L'ho fatto soffrire così tanto che ora è un hater (oh, oh-oh)
+Baby, non ci vediamo da un po'
+Io ne ho fatta di strada, tu no
+Giro sempre in mille diverse suite
+Vorrei ritornare alla tua maison
+Non mi frega se è Punto o Porsche (no)
+Tanto abbiamo raggiunto il top (top)
+Non mi chiedere se è tutto a posto
+Ho un mondo addosso
+Ora che è costosa la mia Bottega bag
+Sto con un bad boy che gira in Mercedes-Benz
+Non voglio negarti che penso ancora a te
+Baby, baby, stasera ti aspetto in hotel
+Cerco di scordarti, ma so che non riuscirò
+Baby, baby, sarai per sempre il mio primo love
+Sei rimasto in strada, io non ci torno da un po'
+Vetri neri se giriamo nel retro del Porsche (yeah-yeah-yeah)
+Nella Bottega bag troppi guai
+Tra me e te c'è stand by
+Oh, my love, oh, my love
+Non guardarmi così che, lo sai, si fa hot la stanza
+Poi mi sdrai sul tuo back senza stop
+E, sì, fallo così
+E non ti vedo più, non ti credo più
+Sono in strada, baby, e tu non passi qui
+È sempre colpa mia, ma cosa hai fatto tu?
+Li senti i battiti? Ricordi gli attimi?
+E sembra fatto quando tutto cade
+E siamo soli, che vogliamo fare?
+Ed ora tutto cambia, la tua faccia pure
+Questo amore stanca, hai trovato le cure, baby (trovato le cure, baby)
+Ora che è costosa la mia Bottega bag
+Sto con una baddie, gira in Mercedes-Benz
+Non voglio negarti che penso ancora a te
+Non penso alle altre, ma soltanto a me e a te
+Cerco di scordarti, ma so che non riuscirò
+Baby, baby, sarai per sempre il mio primo love
+Sei rimasto in strada, io non ci torno da un po'
+Vetri neri se giriamo nel retro del Porsche`
+},
+
+{
+  album: "Feat",
+  title: "Codeine",
+  lyrics: `Ah, please, shut up
+Tony, Tony, Tony, Tony
+Tony, Tony, Tony, Tony
+SadTurs, ahahah
+What up, Brige? Who got the biz?
+
+Please, shut up, sto bevendo codeine
+Nonostante tutto ho il viso clean
+Lei mi manda solo foto su Snapchat
+Ci tiene a farmi vedere le sue skills
+Tiene due grammi nella borsa Hermès
+Non la accompagno, le do i soldi per le mèches
+Young Tony, esco fuori dall'inferno (Yeah, yeah, yeah, yeah)
+Nel mio cerchio non c'è spazio per i rats (Yeah, yeah, yeah, yeah, yeah)
+
+Da Prada ci lascio una bag
+Lei la piego in quattro come una bag
+I miei soldi vanno up, fanno un level
+In confronto a questi sto a un altro tuo livello
+Sono up mentre sporco la 7 (Sono up)
+Esco tutto fatto dall'11
+Ve-Ve-Vero selvaggio, vero rebel (Vero rebel)
+Dico: "Quest'anno non ci prenderete" (Yeah, yeah, yeah)
+Lei sta con me, le rifaccio le tette
+La scopo, le do una maglia del merch
+Parlate, ma dopo vi nascondete (Ah)
+Non stiamo giocando a bubù-settete (Ah)
+Ho una vuvuzela come canna (Yeah)
+Ho la città dietro come arma (La città)
+Ora sono ricco grazie al karma (Ora sono ricco grazie al karma)
+E grazie alla forza di mia mamma
+
+Please, shut up, sto bevendo codeine
+Nonostante tutto ho il viso clean
+Lei mi manda solo foto su Snapchat
+Ci tiene a farmi vedere le sue skills
+Tiene due grammi nella borsa Hermès
+Non la accompagno, le do i soldi per le mèches
+Young Tony, esco fuori dall'inferno
+Nel mio cerchio non c'è spazio per i rats
+
+Capelli rosa come la codeine (Codeina)
+Fumo, poi mi sento una Winx (Bellina)
+La tua amica dura fa la Mannequin Challenge
+Ce la vedo bene in vetrina (Uah, uah, uah)
+Sono famosa da quando ero bambina (Bambina)
+Facevo foto quando uscivo dall'asilo (Muah)
+La più bad del campus estivo
+Sempre odiata senza motivo (Oh, uah)
+Nuova collana, shine bright like a diamond (Bling, bling)
+Gridano come fossi una K-pop idol (Uah)
+Questo rapper mi sta addosso da quando ero una minor
+Da quando non avevo i designer
+Ho-Ho sempre la bitch face (Okay)
+Che tiene lontane tutte queste bitch fake, ah
+Baby girl, tu sei brutta dentro
+Non lo puoi coprire col make up (Let's go)
+
+Please, shut up, sto bevendo codeine (Codeine)
+Nonostante tutto ho il viso clean
+Lei mi manda solo foto su Snapchat
+Ci tiene a farmi vedere le sue skills (Uah, uah, uah)
+Tiene due grammi nella borsa Hermès
+Non la accompagno (Uah), le do i soldi per le mèches (Muah)
+Young Tony, esco fuori dall'inferno
+Nel mio cerchio non c'è spazio per i rats`
+},
+
+];
+
+let currentSong = null;
+
+function populateQuiz(){
+  const select = document.getElementById('quizSong');
+  select.innerHTML =
+    '<option value="">Random</option>' +
+    songs.map((song, index) =>
+      `<option value="${index}">${esc(song.album)} — ${esc(song.title)}</option>`
+    ).join('');
+}
+
+function startQuiz(){
+  const output = document.getElementById('quizOutput');
+
+  if(!songs.length){
+    output.innerHTML = '<p class="status">Non ci sono ancora brani: aggiungili nell’array <strong>songs</strong>, nella sezione indicata nel codice.</p>';
+    return;
+  }
+
+  const selected = document.getElementById('quizSong').value;
+  const chosen = selected !== ''
+    ? songs[Number(selected)]
+    : songs[Math.floor(Math.random() * songs.length)];
+
+  if(!chosen || !chosen.lyrics.trim()){
+    output.innerHTML = '<p class="status">Questo brano non contiene ancora un testo.</p>';
+    return;
+  }
+
+  currentSong = chosen;
+
+  const words = chosen.lyrics.split(/(\s+)/);
+  const level = Number(document.getElementById('difficulty').value);
+  const wordCount = chosen.lyrics.split(/\s+/).filter(Boolean).length;
+  const rate = level === 1 ? 0.12 : level === 2 ? 0.24 : 0.4;
+  const target = Math.max(1, Math.floor(wordCount * rate));
+  const wordPositions = [];
+
+  words.forEach((word, index) => {
+    if(/\S/.test(word)) wordPositions.push(index);
+  });
+
+  const indices = [];
+  while(indices.length < Math.min(target, wordPositions.length)){
+    const randomPosition = wordPositions[
+      Math.floor(Math.random() * wordPositions.length)
+    ];
+    if(!indices.includes(randomPosition)) indices.push(randomPosition);
+  }
+
+  const hiddenLyrics = words.map((word, index) =>
+    indices.includes(index)
+      ? `<span class="blank" onclick="reveal(this)" data-word="${esc(word)}">•••</span>`
+      : esc(word)
+  ).join('');
+
+  output.innerHTML = `
+    <hr style="border:0;border-top:1px solid var(--line);margin:25px 0">
+    <div class="kicker">${esc(chosen.album)}</div>
+    <h2>${esc(chosen.title)}</h2>
+    <div class="lyrics">${hiddenLyrics}</div>
+    <div class="quiz-controls">
+      <button class="secondary" onclick="revealAll()">Mostra tutto</button>
+      <button onclick="startQuiz()">Nuova sfida</button>
+    </div>
+    <p class="status">Clicca le parole oscurate per verificare il ricordo.</p>
+  `;
+}
+
+function reveal(element){
+  element.textContent = element.dataset.word;
+  element.classList.add('revealed');
+}
+
+function revealAll(){
+  document.querySelectorAll('.blank').forEach(reveal);
+}
+
+function esc(value){
+  return String(value).replace(/[&<>"']/g, character => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[character]));
+}
+
+populateQuiz();
+
+</script>
+</body>
+</html>
